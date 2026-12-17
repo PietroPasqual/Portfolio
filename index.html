@@ -3,9 +3,54 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pietro Pasqual Silva</title>
+    <title>Pietro Pasqual Silva · Desenvolvimento Web Full-Stack</title>
+    <meta
+      name="description"
+      content="Portfólio de Pietro Pasqual Silva, estudante de Engenharia de Software na UniCesumar focado em desenvolvimento web full-stack com React, TypeScript, Java/Spring Boot e Supabase."
+    />
+    <meta name="author" content="Pietro Pasqual Silva" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c1512" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Open Graph / Twitter. og:url e a URL absoluta da imagem dependem do domínio final. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Pietro Pasqual Silva · Desenvolvimento Web Full-Stack" />
+    <meta
+      property="og:description"
+      content="Projetos, estudos de caso e contato de Pietro Pasqual Silva, estudante de Engenharia de Software focado em desenvolvimento web full-stack."
+    />
+    <!-- [PREENCHER: URL absoluta da og-image.png (1200x630) após definir o domínio] -->
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <!-- [PREENCHER: og:url com o domínio final] -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pietro Pasqual Silva · Desenvolvimento Web Full-Stack" />
+    <meta
+      name="twitter:description"
+      content="Projetos, estudos de caso e contato de Pietro Pasqual Silva, estudante de Engenharia de Software focado em desenvolvimento web full-stack."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <!-- Aplica o tema antes da primeira pintura para evitar flash de tema incorreto. -->
+    <script>
+      ;(function () {
+        var theme = null
+        try {
+          theme = localStorage.getItem('theme')
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        if (theme === 'dark') document.documentElement.classList.add('dark')
+      })()
+    </script>
   </head>
   <body>
+    <noscript>Este site precisa de JavaScript. Contato: pietroyt12356@gmail.com</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
