@@ -91,3 +91,12 @@ export interface TimelineItem {
   /** Slug de projeto relacionado, quando houver estudo de caso. */
   projectSlug?: string
 }
+
+/** Projeto em grupo feito durante a graduação (exibido numa seção menor, sem estudo de caso). */
+export interface AcademicProject {
+  name: string
+  /** Contexto, por exemplo disciplina ou projeto de extensão. */
+  context: string
+  /** O que a pessoa fez, conforme o currículo. */
+  description: string
+}

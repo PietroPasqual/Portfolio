@@ -1,3 +1,4 @@
+import { academicProjects } from '../../data/academic'
 import { projects } from '../../data/projects'
 import { ui } from '../../data/ui'
 import { container } from '../../lib/styles'
@@ -35,6 +36,24 @@ export function FeaturedProjects() {
               <ProjectCard key={project.slug} project={project} headingLevel={4} variant="row" />
             ))}
           </div>
+        </div>
+      )}
+
+      {academicProjects.length > 0 && (
+        <div className="mt-20">
+          <div data-reveal>
+            <h3 className="text-xl sm:text-2xl">{ui.projects.academicHeading}</h3>
+            <p className="mt-2 text-muted">{ui.projects.academicIntro}</p>
+          </div>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            {academicProjects.map((item) => (
+              <li key={item.name} className="rounded-lg border border-border bg-surface p-5" data-reveal>
+                <h4 className="text-lg font-semibold [font-stretch:90%]">{item.name}</h4>
+                <p className="mt-1 font-mono text-sm text-muted">{item.context}</p>
+                <p className="mt-3 text-[0.95rem] text-muted">{item.description}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </section>

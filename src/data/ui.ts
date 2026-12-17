@@ -33,6 +33,8 @@ export const ui = {
     heading: 'Projetos',
     intro: 'Cada projeto tem o seu mundo: um produto publicado, um app desktop em Rust, um hub para jogadores e um laboratório quantitativo.',
     moreHeading: 'Outros projetos',
+    academicHeading: 'Projetos em grupo na faculdade',
+    academicIntro: 'Projetos de que participei durante a graduação, em equipe.',
     readCaseStudy: 'Ler estudo de caso',
     demo: 'Demo',
     code: 'GitHub',
