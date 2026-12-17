@@ -63,6 +63,55 @@ export const projects: Project[] = [
     liveUrl: 'https://estanty.com.br',
     repoUrl: pending('URL do repositório, se público'),
     status: 'no-ar',
+    identity: { cover: 'shelf', color: '#f0a521' },
+  },
+  {
+    slug: 'hit-confirm',
+    title: 'Hit Confirm',
+    tagline: 'App para PC que ensina combos de jogos de luta e lê o seu controle enquanto você treina.',
+    category: 'App desktop em Rust (Tauri + WebAssembly)',
+    period: pending('período do projeto'),
+    featured: true,
+    role: pending('papel no projeto'),
+    stack: ['Rust', 'Tauri 2', 'Leptos', 'WebAssembly', 'Trunk', 'Playwright', 'GitHub Actions'],
+    summary:
+      'App desktop para Street Fighter 6 e Guilty Gear -Strive-: guia de lutadores, 475 combos em escada de dificuldade e um Treino que mostra onde o combo quebrou.',
+    problem: [
+      'O Hit Confirm é um app para PC de apoio ao Street Fighter 6 e ao Guilty Gear -Strive-: configurações de teclado, controle e hitbox, guia dos personagens e combos para treinar, com marcação de progresso.',
+      'O nome vem do termo dos jogos de luta para confirmar que o golpe acertou antes de completar o combo. É isso que a tela de Treino ajuda a praticar: ela lê o teclado, o controle ou a hitbox enquanto você joga e mostra em que passo o combo quebrou e por quê (direção faltando, botão errado ou demora entre golpes).',
+      'Funciona offline. É um projeto de fã, gratuito e sem vínculo com a Capcom ou com a Arc System Works.',
+    ],
+    decisions: [
+      {
+        title: 'Tudo em Rust, em três camadas',
+        detail:
+          'core/ guarda dados, notação, progresso e a leitura dos inputs, sem depender de interface; ui/ é a interface em Leptos, compilada para WebAssembly com Trunk; src-tauri/ é a casca desktop.',
+      },
+      {
+        title: 'Tauri no lugar de Electron',
+        detail:
+          'A versão anterior, chamada SF6 Guia, era em Electron. O Tauri 2 usa o WebView do sistema (WebView2 no Windows) em vez de levar um navegador inteiro.',
+      },
+      {
+        title: 'Migração sem perder progresso',
+        detail:
+          'Na primeira abertura, o app traz da versão anterior os combos marcados como aprendidos e a calibração de teclas e botões.',
+      },
+      {
+        title: 'Leitura de inputs com limites claros',
+        detail:
+          'O app lê só o dispositivo do jogador, nunca a memória do jogo. O teclado só é lido na tela de Treino e só nas teclas calibradas; passos que ele não consegue julgar com segurança aparecem como "não verificado".',
+      },
+    ],
+    highlights: [
+      '201 combos do Street Fighter 6 e 274 do Guilty Gear -Strive-, em escada de Fácil a Difícil',
+      '35 lutadores do Strive com guia completo',
+      '176 testes em Rust e mais de 100 testes de interface em Playwright',
+      'CI com rustfmt, Clippy sem warnings, testes e build do instalador Windows (NSIS)',
+    ],
+    repoUrl: 'https://github.com/PietroPasqual/street',
+    status: 'codigo-aberto',
+    identity: { cover: 'versus', color: '#ff3d8b' },
   },
   {
     slug: 'helper-otimizador',
@@ -102,8 +151,10 @@ export const projects: Project[] = [
       'Proxy de API em Cloudflare Functions',
     ],
     liveUrl: pending('URL do Cloudflare Pages'),
+    // Atenção: este repositório está privado no GitHub; o link só funciona para quem tem acesso.
     repoUrl: 'https://github.com/PietroPasqual/otimizador',
     status: 'codigo-aberto',
+    identity: { cover: 'pull', color: '#b884ff' },
   },
   {
     slug: 'dinero-quant-lab',
@@ -139,48 +190,7 @@ export const projects: Project[] = [
     highlights: ['66 testes unitários', 'CLI para validação de estratégias e carteiras', 'Servidor MCP'],
     repoUrl: 'https://github.com/PietroPasqual/dinero',
     status: 'codigo-aberto',
-  },
-  {
-    slug: 'mdga-unidb1',
-    title: 'Módulo de Gestão Acadêmica (MDGA)',
-    tagline: 'Sistema de gestão acadêmica para clínicas integradas, desenvolvido em equipe.',
-    category: 'Sistema acadêmico em equipe (UniDB1 / UniCesumar)',
-    period: pending('período do projeto'),
-    featured: true,
-    role: 'Desenvolvedor no time: fluxo de devolução de atendimentos (MDGA-35), migrações Flyway, revisão de PRs e organização do fluxo ágil no Jira',
-    stack: ['React', 'Axios', 'Java 21', 'Spring Boot', 'Spring Data JPA', 'Flyway', 'MySQL', 'Docker Compose'],
-    summary:
-      'Sistema de gestão acadêmica para clínicas integradas, feito em equipe no projeto UniDB1 da UniCesumar, com React, Java 21 e Spring Boot.',
-    problem: [
-      'O MDGA é um sistema de gestão acadêmica para clínicas integradas, desenvolvido em equipe dentro do projeto UniDB1 Software House, da UniCesumar.',
-      pending('contexto: quem usa o sistema e qual processo ele organiza'),
-    ],
-    decisions: [
-      {
-        title: 'Java 21 com Spring Boot e Spring Data JPA',
-        detail: 'O backend usa Spring Boot sobre Java 21, com acesso a dados via Spring Data JPA e banco MySQL.',
-      },
-      {
-        title: 'Esquema versionado com Flyway',
-        detail: 'Toda mudança de banco entra como migração Flyway, versionada junto com o código.',
-      },
-      {
-        title: 'Ambiente com Docker Compose',
-        detail: 'Os serviços do projeto sobem com Docker Compose.',
-      },
-      {
-        title: 'Frontend React com Axios',
-        detail: 'A interface em React consome a API do backend por meio do Axios.',
-      },
-    ],
-    highlights: [
-      'Implementação do fluxo de devolução de atendimentos (MDGA-35)',
-      'Escrita de migrações Flyway',
-      'Revisão de pull requests do time',
-      'Organização do fluxo ágil no Jira',
-    ],
-    repoUrl: 'https://github.com/gabrielhcmaia/modulo-gestao-academica',
-    status: 'em-equipe',
+    identity: { cover: 'curve', color: '#10b981' },
   },
   {
     slug: 'tomei-o-remedio',
@@ -212,6 +222,7 @@ export const projects: Project[] = [
     liveUrl: pending('URL da demo'),
     repoUrl: pending('URL do repositório'),
     status: 'a-confirmar',
+    identity: { cover: 'brutal', color: '#ffd23f' },
   },
 ]
 

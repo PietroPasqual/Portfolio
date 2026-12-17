@@ -38,6 +38,7 @@
     <!-- Aplica o tema antes da primeira pintura para evitar flash de tema incorreto. -->
     <script>
       ;(function () {
+        document.documentElement.classList.add('js')
         var theme = null
         try {
           theme = localStorage.getItem('theme')

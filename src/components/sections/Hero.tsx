@@ -1,45 +1,134 @@
 import { ArrowDown, FileDown, MapPin } from 'lucide-react'
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { profile } from '../../data/profile'
+import { projects } from '../../data/projects'
 import { ui } from '../../data/ui'
 import { buttonPrimary, container } from '../../lib/styles'
+import { ProjectCover } from '../covers/ProjectCover'
 import { ActionLink } from '../ui/ActionLink'
 import { GithubIcon, LinkedinIcon } from '../ui/BrandIcons'
 
-export function Hero() {
+type Vars = CSSProperties & Record<`--${string}`, string | number>
+
+/** Posição de cada carta no baralho (deslocamento e giro), de trás para frente. */
+const FAN = [
+  { x: '-30%', y: '-22%', r: '-12deg' },
+  { x: '-10%', y: '-8%', r: '-5deg' },
+  { x: '10%', y: '6%', r: '3deg' },
+  { x: '28%', y: '20%', r: '9deg' },
+]
+
+/** Ordem do baralho, de trás para frente: o projeto mais novo fica na frente. */
+const DECK_ORDER = ['dinero-quant-lab', 'helper-otimizador', 'estanty', 'hit-confirm']
+
+/** Baralho com as capas dos projetos em destaque. Atalho visual: os cards abaixo são a navegação acessível. */
+function HeroDeck() {
+  const featured = DECK_ORDER.map((slug) => projects.find((project) => project.slug === slug)).filter(
+    (project) => project !== undefined,
+  )
+
   return (
-    <section aria-labelledby="hero-titulo" className={`${container} pt-16 pb-20 sm:pt-24 sm:pb-28`}>
-      <h1
-        id="hero-titulo"
-        className="max-w-[12ch] text-[clamp(2.9rem,9vw,6.25rem)] leading-[0.92] font-semibold tracking-[-0.04em] text-balance"
-      >
-        {profile.name}
-      </h1>
+    <div className="deck" aria-hidden="true">
+      {featured.map((project, index) => {
+        const fan = FAN[index]
+        if (!fan) return null
+        return (
+          <Link
+            key={project.slug}
+            to={`/projetos/${project.slug}`}
+            tabIndex={-1}
+            className="deck-card cover-live"
+            style={{ '--x': fan.x, '--y': fan.y, '--r': fan.r, '--i': index, '--reveal-delay': `${650 + index * 110}ms` } as Vars}
+          >
+            <ProjectCover project={project} />
+          </Link>
+        )
+      })}
+    </div>
+  )
+}
 
-      <p className="mt-8 text-xl font-medium tracking-tight sm:text-2xl">{profile.role}</p>
-      <p className="mt-3 max-w-[58ch] text-lg text-muted">{profile.summary}</p>
+function StackTicker() {
+  const items = profile.skills.flatMap((group) => group.items)
+  const row = (
+    <ul className="flex shrink-0 items-center gap-8 pr-8">
+      {items.map((item) => (
+        <li key={item} className="flex items-center gap-8 font-mono text-sm whitespace-nowrap text-muted">
+          {item}
+          <span className="size-1.5 rounded-full bg-accent" />
+        </li>
+      ))}
+    </ul>
+  )
 
-      <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted">
-        <MapPin aria-hidden="true" size={15} />
-        <span className="sr-only">{ui.hero.location}: </span>
-        {profile.location}
-      </p>
-
-      <div className="mt-10 flex flex-wrap gap-3">
-        <Link to={{ pathname: '/', hash: '#projetos' }} className={buttonPrimary}>
-          <ArrowDown aria-hidden="true" size={18} />
-          {ui.hero.seeProjects}
-        </Link>
-        <ActionLink href={profile.githubUrl} icon={<GithubIcon />}>
-          {ui.hero.github}
-        </ActionLink>
-        <ActionLink href={profile.linkedinUrl} icon={<LinkedinIcon />}>
-          {ui.hero.linkedin}
-        </ActionLink>
-        <ActionLink href={profile.cvUrl} icon={<FileDown aria-hidden="true" size={18} />} download>
-          {ui.hero.cv}
-        </ActionLink>
+  return (
+    <div className="ticker border-y border-border py-4" aria-hidden="true">
+      <div className="ticker-track">
+        {row}
+        {row}
       </div>
+    </div>
+  )
+}
+
+export function Hero() {
+  const words = profile.name.split(' ')
+
+  return (
+    <section aria-labelledby="hero-titulo" className="overflow-x-clip">
+      <div className={`${container} grid items-center gap-12 pt-14 pb-16 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:pb-24`}>
+        <div>
+          <h1
+            id="hero-titulo"
+            className="max-w-[11ch] text-[clamp(3rem,9vw,6.5rem)] leading-[0.9] font-semibold tracking-[-0.045em]"
+          >
+            {words.map((word, index) => (
+              <span key={`${word}-${index}`}>
+                <span className="hero-word" style={{ '--w': index } as Vars}>
+                  {word}
+                </span>
+                {index < words.length - 1 && ' '}
+              </span>
+            ))}
+          </h1>
+
+          <span aria-hidden="true" className="hero-rule mt-8 block h-[3px] w-24 origin-left rounded-full bg-[image:var(--signature)]" />
+
+          <p className="hero-rise mt-6 text-xl font-medium tracking-tight sm:text-2xl">{profile.role}</p>
+          <p className="hero-rise mt-3 max-w-[54ch] text-lg text-muted" style={{ '--d': '540ms' } as Vars}>
+            {profile.summary}
+          </p>
+
+          <p className="hero-rise mt-4 inline-flex items-center gap-1.5 text-sm text-muted" style={{ '--d': '600ms' } as Vars}>
+            <MapPin aria-hidden="true" size={15} />
+            <span className="sr-only">{ui.hero.location}: </span>
+            {profile.location}
+          </p>
+
+          <div className="hero-rise mt-9 flex flex-wrap gap-3" style={{ '--d': '680ms' } as Vars}>
+            <Link to={{ pathname: '/', hash: '#projetos' }} className={buttonPrimary}>
+              <ArrowDown aria-hidden="true" size={18} />
+              {ui.hero.seeProjects}
+            </Link>
+            <ActionLink href={profile.githubUrl} icon={<GithubIcon />}>
+              {ui.hero.github}
+            </ActionLink>
+            <ActionLink href={profile.linkedinUrl} icon={<LinkedinIcon />}>
+              {ui.hero.linkedin}
+            </ActionLink>
+            <ActionLink href={profile.cvUrl} icon={<FileDown aria-hidden="true" size={18} />} download>
+              {ui.hero.cv}
+            </ActionLink>
+          </div>
+        </div>
+
+        <div className="mx-auto w-full max-w-[34rem] px-6 sm:px-10 lg:px-0">
+          <HeroDeck />
+        </div>
+      </div>
+
+      <StackTicker />
     </section>
   )
 }

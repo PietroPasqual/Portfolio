@@ -1,6 +1,8 @@
-import { useEffect } from 'react'
+import { type CSSProperties, useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { getProject } from '../../data/projects'
 import { ui } from '../../data/ui'
+import { useScrollProgress } from '../../hooks/useScrollProgress'
 import { Footer } from './Footer'
 import { Header } from './Header'
 
@@ -25,7 +27,25 @@ function ScrollManager() {
   return null
 }
 
+/** Barra fina no topo: quanto da página já foi lido. */
+function ReadBar() {
+  const bar = useRef<HTMLDivElement>(null)
+  useScrollProgress(bar)
+  return <div ref={bar} className="read-bar" aria-hidden="true" />
+}
+
+/** Faixa que corre no topo a cada troca de página, na cor do projeto de destino. */
+function RouteWipe({ pathname, navigated }: { pathname: string; navigated: boolean }) {
+  if (!navigated) return null
+  const slug = pathname.match(/^\/projetos\/([^/]+)/)?.[1]
+  const color = getProject(slug)?.identity.color
+  const style = color ? ({ '--wipe': color } as CSSProperties) : undefined
+  return <div key={pathname} className="route-wipe" style={style} aria-hidden="true" />
+}
+
 export function Layout() {
+  const { pathname, key } = useLocation()
+
   return (
     <>
       <a
@@ -35,9 +55,14 @@ export function Layout() {
         {ui.skipToContent}
       </a>
       <ScrollManager />
+      <ReadBar />
+      {/* a primeira entrada no site tem a chave 'default': sem faixa */}
+      <RouteWipe key={pathname} pathname={pathname} navigated={key !== 'default'} />
       <Header />
       <main id="conteudo" tabIndex={-1} className="outline-none">
-        <Outlet />
+        <div key={pathname} className="page-enter">
+          <Outlet />
+        </div>
       </main>
       <Footer />
     </>

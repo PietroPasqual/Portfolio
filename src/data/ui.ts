@@ -31,13 +31,13 @@ export const ui = {
   },
   projects: {
     heading: 'Projetos',
-    intro: 'Quatro projetos que mostram como eu trabalho, do produto publicado ao sistema feito em equipe.',
+    intro: 'Cada projeto tem o seu mundo: um produto publicado, um app desktop em Rust, um hub para jogadores e um laboratório quantitativo.',
     moreHeading: 'Outros projetos',
     readCaseStudy: 'Ler estudo de caso',
     demo: 'Demo',
     code: 'GitHub',
     stackLabel: 'Stack principal',
-    imagePlaceholder: 'Captura de tela ainda não disponível',
+    coverLabel: 'Ilustração de capa',
     status: {
       'no-ar': 'No ar',
       'codigo-aberto': 'Código aberto',

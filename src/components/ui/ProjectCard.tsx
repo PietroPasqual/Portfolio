@@ -1,5 +1,5 @@
 import { Globe } from 'lucide-react'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { isPending, type Project } from '../../data/types'
 import { ui } from '../../data/ui'
@@ -41,7 +41,9 @@ export function ProjectCard({ project, headingLevel = 3, compact = false }: Proj
   return (
     <article
       aria-labelledby={titleId}
-      className="flex flex-col gap-5 rounded-lg border border-border bg-surface p-4 transition-colors hover:border-accent sm:p-5"
+      data-reveal
+      style={{ '--project': project.identity.color } as CSSProperties}
+      className="project-card flex flex-col gap-5 rounded-lg border border-border bg-surface p-4 sm:p-5"
     >
       {!compact && <ProjectVisual project={project} />}
 

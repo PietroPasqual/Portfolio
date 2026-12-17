@@ -9,7 +9,6 @@ export const experience: TimelineItem[] = [
     description:
       'Desenvolvimento em equipe do Módulo de Gestão Acadêmica (MDGA): fluxo de devolução de atendimentos, migrações Flyway, revisão de PRs e organização do fluxo ágil no Jira.',
     tags: ['React', 'Java 21', 'Spring Boot', 'Jira'],
-    projectSlug: 'mdga-unidb1',
   },
   {
     period: pending('período / previsão de conclusão'),

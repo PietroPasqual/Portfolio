@@ -44,6 +44,15 @@ export interface Decision {
 
 export type ProjectStatus = 'no-ar' | 'codigo-aberto' | 'em-equipe' | 'a-confirmar'
 
+/** Capa ilustrada: cada projeto é desenhado no idioma visual do próprio produto. */
+export type ProjectCover = 'shelf' | 'versus' | 'pull' | 'curve' | 'brutal'
+
+export interface ProjectIdentity {
+  cover: ProjectCover
+  /** Cor de assinatura (decorativa: faixas, filetes e bordas, nunca texto). */
+  color: string
+}
+
 export interface Project {
   slug: string
   title: string
@@ -68,6 +77,7 @@ export interface Project {
   imageWidth?: number
   imageHeight?: number
   status: ProjectStatus
+  identity: ProjectIdentity
 }
 
 export interface TimelineItem {

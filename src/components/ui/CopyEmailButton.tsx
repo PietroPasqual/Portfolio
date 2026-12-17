@@ -26,7 +26,7 @@ export function CopyEmailButton({ email }: { email: string }) {
 
   return (
     <>
-      <button type="button" onClick={copy} className={buttonPrimary}>
+      <button type="button" onClick={copy} className={`${buttonPrimary} ${copied ? 'pop' : ''}`}>
         {copied ? <Check aria-hidden="true" size={18} /> : <Copy aria-hidden="true" size={18} />}
         {copied ? ui.contact.copied : ui.contact.copyEmail}
       </button>

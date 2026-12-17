@@ -9,7 +9,8 @@ import { CopyEmailButton } from '../ui/CopyEmailButton'
 export function Contact() {
   return (
     <section id="contato" aria-labelledby="contato-titulo" className={`${container} mt-28`}>
-      <div className="rounded-lg border border-border bg-surface p-6 sm:p-10">
+      <div className="relative overflow-hidden rounded-lg border border-border bg-surface p-6 sm:p-10" data-reveal>
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-[image:var(--signature)]" />
         <h2 id="contato-titulo" className="text-3xl font-semibold tracking-tight sm:text-4xl">
           {ui.contact.heading}
         </h2>

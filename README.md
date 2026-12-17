@@ -25,10 +25,16 @@ Dados ainda não informados usam `pending('...')`, que gera o marcador `[PREENCH
 Links com marcador aparecem desabilitados, nunca como link quebrado.
 Para achar todas as pendências: `grep -rn "pending(\|PREENCHER" src index.html`.
 
-## Imagens
+## Capas e movimento
 
-Capturas de tela vão em `public/projects/` (preferencialmente `.webp`). Em `projects.ts`, preencha
-`image`, `imageAlt`, `imageWidth` e `imageHeight`. Sem imagem, o card mostra um quadro com o endereço do projeto.
+Cada projeto tem uma capa ilustrada no idioma visual do próprio produto (`identity` em `projects.ts`,
+desenhos em `src/components/covers/ProjectCover.tsx` e `src/styles/covers.css`). Se `image` for preenchido
+com uma captura em `public/projects/` (preferencialmente `.webp`, com `imageAlt`, `imageWidth` e `imageHeight`),
+ela substitui a capa.
+
+O movimento (`src/styles/motion.css` e `src/hooks/useReveal.ts`) segue o do Helper: nome que sobe palavra por
+palavra, baralho de capas, blocos em cascata ao rolar, barra de leitura e faixa na cor do projeto a cada troca
+de página. Com "reduzir movimento" ligado no sistema, tudo aparece parado e completo.
 
 ## Deploy (Cloudflare Pages)
 
