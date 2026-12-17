@@ -1,6 +1,6 @@
 # Portfólio · Pietro Pasqual Silva
 
-Site de portfólio em React + Vite + TypeScript (estrito), Tailwind CSS v4 e React Router, com deploy previsto no Cloudflare Pages.
+Site de portfólio em React + Vite + TypeScript (estrito), Tailwind CSS v4 e React Router, com deploy no GitHub Pages (e pronto também para o Cloudflare Pages).
 
 ## Scripts
 
@@ -35,6 +35,14 @@ ela substitui a capa.
 O movimento (`src/styles/motion.css` e `src/hooks/useReveal.ts`) segue o do Helper: nome que sobe palavra por
 palavra, baralho de capas, blocos em cascata ao rolar, barra de leitura e faixa na cor do projeto a cada troca
 de página. Com "reduzir movimento" ligado no sistema, tudo aparece parado e completo.
+
+## Deploy (GitHub Pages)
+
+- O workflow `.github/workflows/deploy.yml` roda a cada push na branch `Main`: instala, confere tipos, lint, gera o build e publica.
+- Uma vez, em **Settings → Pages → Build and deployment → Source**, escolha **GitHub Actions**.
+- O site sai em `https://<usuário>.github.io/Portfolio/`: o workflow define `BASE_PATH=/Portfolio/` e o React Router usa essa base.
+- O Pages não reescreve rotas, então o build gera um `404.html` igual ao `index.html` (plugin em `vite.config.ts`). Assim `/projetos/...` abre direto e ao atualizar a página.
+- Com domínio próprio, a base volta a ser `/` (remova `BASE_PATH` do workflow).
 
 ## Deploy (Cloudflare Pages)
 
