@@ -9,7 +9,7 @@ export default function NotFoundPage() {
   return (
     <section className={`${container} py-28`} aria-labelledby="nao-encontrado-titulo">
       <p className="font-mono text-muted">404</p>
-      <h1 id="nao-encontrado-titulo" className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">
+      <h1 id="nao-encontrado-titulo" className="mt-2 text-6xl sm:text-8xl">
         {ui.notFound.title}
       </h1>
       <p className="mt-4 max-w-[50ch] text-lg text-muted">{ui.notFound.text}</p>

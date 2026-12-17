@@ -63,7 +63,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-bg/90 backdrop-blur-sm">
       <div className={`${container} flex h-16 items-center justify-between gap-4`}>
-        <Link to="/" className="rounded-sm font-semibold tracking-tight">
+        <Link to="/" className="rounded-sm text-xl font-bold tracking-tight [font-stretch:80%]">
           {profile.name}
         </Link>
 

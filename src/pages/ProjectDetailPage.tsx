@@ -15,7 +15,7 @@ import { useReveal } from '../hooks/useReveal'
 import { container } from '../lib/styles'
 import NotFoundPage from './NotFoundPage'
 
-const sectionHeading = 'text-2xl font-semibold tracking-tight sm:text-3xl'
+const sectionHeading = 'text-4xl sm:text-5xl'
 
 function CaseStudy({ project }: { project: Project }) {
   useDocumentTitle(project.title)
@@ -42,12 +42,12 @@ function CaseStudy({ project }: { project: Project }) {
       <header className="mt-10">
         <h1
           id="estudo-titulo"
-          className="hero-rise max-w-[20ch] text-4xl leading-[1.02] font-semibold tracking-[-0.035em] sm:text-6xl"
+          className="hero-rise max-w-[16ch] text-6xl leading-[0.92] font-bold tracking-[-0.015em] [font-stretch:78%] sm:text-8xl"
           style={{ '--d': '120ms' } as CSSProperties}
         >
           {project.title}
         </h1>
-        <p className="hero-rise mt-4 max-w-[55ch] text-xl text-muted" style={{ '--d': '220ms' } as CSSProperties}>
+        <p className="hero-rise mt-6 max-w-[48ch] text-xl text-muted sm:text-2xl" style={{ '--d': '220ms' } as CSSProperties}>
           {project.tagline}
         </p>
 
@@ -92,9 +92,13 @@ function CaseStudy({ project }: { project: Project }) {
           <h2 id="problema" className={sectionHeading} data-reveal>
             {ui.caseStudy.problemHeading}
           </h2>
-          <div className="mt-6 space-y-4 text-lg">
-            {project.problem.map((paragraph) => (
-              <p key={paragraph} data-reveal>
+          <div className="mt-6 space-y-5 text-lg">
+            {project.problem.map((paragraph, index) => (
+              <p
+                key={paragraph}
+                data-reveal
+                className={index === 0 ? 'text-2xl leading-snug [font-stretch:92%] sm:text-3xl' : undefined}
+              >
                 <PendingText value={paragraph} />
               </p>
             ))}
@@ -108,7 +112,7 @@ function CaseStudy({ project }: { project: Project }) {
           <div className="mt-8 space-y-8">
             {project.decisions.map((decision) => (
               <div key={decision.title} className="border-l-[3px] border-[color:var(--project)] pl-5" data-reveal>
-                <h3 className="text-lg font-semibold leading-snug">{decision.title}</h3>
+                <h3 className="text-2xl">{decision.title}</h3>
                 <p className="mt-1.5 text-muted">{decision.detail}</p>
               </div>
             ))}
@@ -145,16 +149,16 @@ function CaseStudy({ project }: { project: Project }) {
       <nav aria-label={ui.caseStudy.nextProject} className="mt-24" data-reveal>
         <Link
           to={`/projetos/${next.slug}`}
-          className="project-card group grid items-center gap-5 rounded-lg border border-border bg-surface p-4 sm:grid-cols-[14rem_1fr] sm:p-5"
+          className="project-card group grid overflow-hidden rounded-xl border border-border bg-surface sm:grid-cols-[minmax(0,20rem)_1fr]"
           style={{ '--project': next.identity.color } as CSSProperties}
         >
-          <ProjectCover project={next} className="aspect-[16/9]" />
-          <span>
+          <ProjectCover project={next} className="aspect-[16/9] sm:aspect-auto sm:h-full sm:min-h-[11rem]" />
+          <span className="p-5 sm:p-8">
             <span className="block text-sm text-muted">{ui.caseStudy.nextProject}</span>
-            <span className="mt-1 block text-2xl font-semibold tracking-tight group-hover:text-accent sm:text-3xl">
+            <span className="mt-2 block text-4xl leading-none font-bold tracking-tight [font-stretch:82%] group-hover:text-accent sm:text-5xl">
               {next.title}
             </span>
-            <span className="mt-1 block text-muted">{next.tagline}</span>
+            <span className="mt-3 block max-w-[44ch] text-muted">{next.tagline}</span>
           </span>
         </Link>
       </nav>

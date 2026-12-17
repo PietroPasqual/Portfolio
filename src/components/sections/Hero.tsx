@@ -77,14 +77,14 @@ export function Hero() {
 
   return (
     <section aria-labelledby="hero-titulo" className="overflow-x-clip">
-      <div className={`${container} grid items-center gap-12 pt-14 pb-16 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:pb-24`}>
+      <div className={`${container} grid items-center gap-12 pt-14 pb-16 sm:pt-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-6 lg:pb-24`}>
         <div>
           <h1
             id="hero-titulo"
-            className="max-w-[11ch] text-[clamp(3rem,9vw,6.5rem)] leading-[0.9] font-semibold tracking-[-0.045em]"
+            className="text-[clamp(3.75rem,12vw,9rem)] leading-[0.88] font-bold tracking-[-0.015em] [font-stretch:78%]"
           >
             {words.map((word, index) => (
-              <span key={`${word}-${index}`}>
+              <span key={`${word}-${index}`} className="block">
                 <span className="hero-word" style={{ '--w': index } as Vars}>
                   {word}
                 </span>
@@ -95,7 +95,7 @@ export function Hero() {
 
           <span aria-hidden="true" className="hero-rule mt-8 block h-[3px] w-24 origin-left rounded-full bg-[image:var(--signature)]" />
 
-          <p className="hero-rise mt-6 text-xl font-medium tracking-tight sm:text-2xl">{profile.role}</p>
+          <p className="hero-rise mt-6 text-xl leading-snug font-medium [font-stretch:92%] sm:text-2xl">{profile.role}</p>
           <p className="hero-rise mt-3 max-w-[54ch] text-lg text-muted" style={{ '--d': '540ms' } as Vars}>
             {profile.summary}
           </p>

@@ -11,10 +11,10 @@ export function Contact() {
     <section id="contato" aria-labelledby="contato-titulo" className={`${container} mt-28`}>
       <div className="relative overflow-hidden rounded-lg border border-border bg-surface p-6 sm:p-10" data-reveal>
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-[image:var(--signature)]" />
-        <h2 id="contato-titulo" className="text-3xl font-semibold tracking-tight sm:text-4xl">
+        <h2 id="contato-titulo" className="text-5xl sm:text-7xl">
           {ui.contact.heading}
         </h2>
-        <p className="mt-4 max-w-[30ch] text-2xl leading-snug font-medium tracking-tight sm:text-3xl">
+        <p className="mt-6 max-w-[24ch] text-3xl leading-[1.1] font-semibold tracking-tight text-balance [font-stretch:85%] sm:text-5xl">
           {profile.contactHeadline}
         </p>
         <p className="mt-4 max-w-[60ch] text-muted">{profile.contactText}</p>

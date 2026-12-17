@@ -9,21 +9,21 @@ import { TechBadgeList } from '../ui/TechBadge'
 export function AboutTimeline() {
   return (
     <section id="sobre" aria-labelledby="sobre-titulo" className={`${container} mt-28`}>
-      <h2 id="sobre-titulo" className="text-3xl font-semibold tracking-tight sm:text-4xl" data-reveal>
+      <h2 id="sobre-titulo" className="text-5xl sm:text-7xl" data-reveal>
         {ui.about.heading}
       </h2>
 
       <div className="mt-8 grid gap-14 lg:grid-cols-2 lg:gap-16">
         <div>
-          <p className="max-w-[62ch] text-lg" data-reveal>
+          <p className="max-w-[60ch] text-xl leading-relaxed" data-reveal>
             {profile.about}
           </p>
 
-          <h3 className="mt-12 text-xl font-semibold tracking-tight">{ui.about.skillsHeading}</h3>
+          <h3 className="mt-14 text-2xl sm:text-3xl">{ui.about.skillsHeading}</h3>
           <dl className="mt-5 space-y-6">
             {profile.skills.map((group) => (
               <div key={group.domain} data-reveal>
-                <dt className="mb-2 font-medium text-muted">{group.domain}</dt>
+                <dt className="mb-2 text-lg font-semibold [font-stretch:90%]">{group.domain}</dt>
                 <dd>
                   <TechBadgeList items={group.items} />
                 </dd>
@@ -33,7 +33,7 @@ export function AboutTimeline() {
         </div>
 
         <div>
-          <h3 className="text-xl font-semibold tracking-tight">{ui.about.timelineHeading}</h3>
+          <h3 className="text-2xl sm:text-3xl">{ui.about.timelineHeading}</h3>
           <ol className="mt-5 border-l border-border">
             {experience.map((item) => (
               <li key={`${item.organization}-${item.title}`} className="relative pb-9 pl-6 last:pb-0" data-reveal>
@@ -44,7 +44,7 @@ export function AboutTimeline() {
                 <p className="font-mono text-[0.8rem] text-muted">
                   <PendingText value={item.period} />
                 </p>
-                <h4 className="mt-1 text-lg font-semibold leading-snug">
+                <h4 className="mt-1 text-xl">
                   <PendingText value={item.title} />
                 </h4>
                 <p className="text-muted">{item.organization}</p>

@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/schibsted-grotesk';
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
 @import '@fontsource-variable/jetbrains-mono';
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -39,7 +39,7 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
 
-  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
 }
 
@@ -58,8 +58,49 @@
   body {
     @apply bg-bg text-fg font-sans antialiased;
     font-size: 1.0625rem;
-    line-height: 1.6;
+    line-height: 1.65;
+    font-optical-sizing: auto;
+    font-kerning: normal;
+    font-feature-settings: 'kern', 'liga', 'calt';
     text-rendering: optimizeLegibility;
+    hanging-punctuation: first last;
+  }
+
+  /*
+   * Escala tipográfica. Títulos usam o eixo de largura da fonte (condensado)
+   * com peso alto e espaçamento fechado; o tamanho óptico muda sozinho com o
+   * tamanho do texto (font-optical-sizing), então o corpo continua legível.
+   */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-stretch: 84%;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h3,
+  h4 {
+    font-stretch: 90%;
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.012em;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  code,
+  kbd,
+  .font-mono {
+    font-variant-numeric: tabular-nums slashed-zero;
+    font-feature-settings: 'zero', 'calt';
   }
 
   ::selection {
