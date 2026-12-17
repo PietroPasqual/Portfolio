@@ -30,13 +30,13 @@ function CaseStudy({ project }: { project: Project }) {
       aria-labelledby="estudo-titulo"
       style={{ '--project': project.identity.color } as CSSProperties}
     >
-      <Link to={{ pathname: '/', hash: '#projetos' }} className="inline-flex items-center gap-1.5 text-muted hover:text-fg">
+      <Link to={{ pathname: '/', hash: '#projetos' }} viewTransition className="inline-flex items-center gap-1.5 text-muted hover:text-fg">
         <ArrowLeft aria-hidden="true" size={18} />
         {ui.caseStudy.back}
       </Link>
 
       <div className="cover-live mt-6 overflow-hidden rounded-lg shadow-[0_40px_70px_-50px_var(--project)]">
-        <ProjectVisual project={project} eager coverClassName="aspect-[16/9] sm:aspect-[21/8]" />
+        <ProjectVisual project={project} eager sharedCover coverClassName="aspect-[16/9] sm:aspect-[21/8]" />
       </div>
 
       <header className="mt-10">
@@ -149,10 +149,11 @@ function CaseStudy({ project }: { project: Project }) {
       <nav aria-label={ui.caseStudy.nextProject} className="mt-24" data-reveal>
         <Link
           to={`/projetos/${next.slug}`}
+          viewTransition
           className="project-card group grid overflow-hidden rounded-xl border border-border bg-surface sm:grid-cols-[minmax(0,20rem)_1fr]"
           style={{ '--project': next.identity.color } as CSSProperties}
         >
-          <ProjectCover project={next} className="aspect-[16/9] sm:aspect-auto sm:h-full sm:min-h-[11rem]" />
+          <ProjectCover project={next} shared className="aspect-[16/9] sm:aspect-auto sm:h-full sm:min-h-[11rem]" />
           <span className="p-5 sm:p-8">
             <span className="block text-sm text-muted">{ui.caseStudy.nextProject}</span>
             <span className="mt-2 block text-4xl leading-none font-bold tracking-tight [font-stretch:82%] group-hover:text-accent sm:text-5xl">

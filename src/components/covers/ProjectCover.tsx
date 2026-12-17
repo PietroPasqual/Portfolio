@@ -2,6 +2,7 @@ import { type CSSProperties, useId } from 'react'
 import type { Project } from '../../data/types'
 import { ui } from '../../data/ui'
 import { projectAddress } from '../../lib/projectAddress'
+import { coverTransitionStyle } from '../../lib/viewTransition'
 
 /*
  * Capas ilustradas. Cada projeto é desenhado no idioma visual do próprio
@@ -153,15 +154,18 @@ function GridCover() {
 interface ProjectCoverProps {
   project: Project
   className?: string
+  /** Liga a capa à transição compartilhada entre cartão e página do projeto. */
+  shared?: boolean
 }
 
-export function ProjectCover({ project, className = '' }: ProjectCoverProps) {
+export function ProjectCover({ project, className = '', shared = false }: ProjectCoverProps) {
   const { cover } = project.identity
 
   return (
     <div
       className={`cover cover-${cover} ${className}`}
       role="img"
+      style={shared ? coverTransitionStyle(project.slug) : undefined}
       aria-label={`${ui.projects.coverLabel}: ${project.title}`}
     >
       {cover === 'shelf' && <ShelfCover address={projectAddress(project)} />}

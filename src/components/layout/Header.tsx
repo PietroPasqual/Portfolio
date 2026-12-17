@@ -51,7 +51,7 @@ export function Header() {
   const themeButton = (
     <button
       type="button"
-      onClick={toggleTheme}
+      onClick={(event) => toggleTheme(event.currentTarget)}
       aria-label={themeLabel}
       title={themeLabel}
       className="grid size-9 place-items-center rounded-md text-muted transition-colors hover:bg-accent-soft hover:text-fg"
@@ -98,7 +98,7 @@ export function Header() {
         </div>
       </div>
 
-      <nav id={menuId} aria-label={ui.nav.label} hidden={!menuOpen} className="border-t border-border md:hidden">
+      <nav id={menuId} aria-label={ui.nav.label} hidden={!menuOpen} className="mobile-menu border-t border-border md:hidden">
         <ul className={`${container} flex flex-col py-2`}>
           {sections.map((section) => (
             <li key={section.hash}>

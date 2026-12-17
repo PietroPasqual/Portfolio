@@ -7,10 +7,12 @@ interface ProjectVisualProps {
   eager?: boolean
   /** Proporção da capa ilustrada, usada enquanto não há captura de tela. */
   coverClassName?: string
+  /** Capa com nome de transição compartilhada (cartão <-> página do projeto). */
+  sharedCover?: boolean
 }
 
 /** Captura de tela do projeto, ou a capa ilustrada no idioma visual dele. */
-export function ProjectVisual({ project, eager = false, coverClassName = 'aspect-[16/9]' }: ProjectVisualProps) {
+export function ProjectVisual({ project, eager = false, coverClassName = 'aspect-[16/9]', sharedCover = false }: ProjectVisualProps) {
   if (project.image) {
     return (
       <img
@@ -25,5 +27,5 @@ export function ProjectVisual({ project, eager = false, coverClassName = 'aspect
     )
   }
 
-  return <ProjectCover project={project} className={coverClassName} />
+  return <ProjectCover project={project} className={coverClassName} shared={sharedCover} />
 }

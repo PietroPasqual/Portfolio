@@ -69,7 +69,7 @@ export function ProjectCard({ project, headingLevel = 3, variant = 'narrow' }: P
       className={`project-card flex flex-col overflow-hidden rounded-xl border border-border bg-surface ${styles.card}`}
     >
       <div className={variant === 'row' ? 'md:w-[42%] md:shrink-0' : ''}>
-        <ProjectVisual project={project} coverClassName={styles.cover} />
+        <ProjectVisual project={project} coverClassName={styles.cover} sharedCover />
       </div>
 
       <div className={`flex flex-1 flex-col gap-4 p-5 sm:p-7 ${styles.body}`}>
@@ -78,7 +78,7 @@ export function ProjectCard({ project, headingLevel = 3, variant = 'narrow' }: P
           {ui.projects.status[project.status]}
         </p>
         <Heading id={titleId} className={`${styles.title} -mt-1`}>
-          <Link to={caseStudyPath} className="hover:text-accent">
+          <Link to={caseStudyPath} viewTransition className="hover:text-accent">
             {project.title}
           </Link>
         </Heading>
@@ -87,7 +87,7 @@ export function ProjectCard({ project, headingLevel = 3, variant = 'narrow' }: P
           <TechBadgeList items={project.stack.slice(0, MAX_TAGS)} label={ui.projects.stackLabel} />
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-4">
-          <Link to={caseStudyPath} className={textLink}>
+          <Link to={caseStudyPath} viewTransition className={textLink}>
             {ui.projects.readCaseStudy}
             <span className="sr-only">: {project.title}</span>
           </Link>
