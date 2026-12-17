@@ -155,7 +155,7 @@ export const projects: Project[] = [
       'Proxy de API em Cloudflare Functions',
     ],
     liveUrl: 'https://otimizador.pages.dev',
-    // O repositório (PietroPasqual/otimizador) é privado: sem link de código enquanto for.
+    repoUrl: 'https://github.com/PietroPasqual/otimizador',
     status: 'no-ar',
     identity: { cover: 'pull', color: '#b884ff' },
   },
