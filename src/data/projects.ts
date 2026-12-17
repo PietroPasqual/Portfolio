@@ -13,7 +13,7 @@ export const projects: Project[] = [
     category: 'Produto full-stack e mobile (offline-first)',
     period: pending('período do projeto'),
     featured: true,
-    role: pending('papel no projeto (ex.: autor e desenvolvedor único)'),
+    role: 'Projeto próprio: desenvolvimento e manutenção',
     stack: [
       'React 18',
       'TypeScript',
@@ -25,6 +25,8 @@ export const projects: Project[] = [
       'Edge Functions',
       'Cloudflare Pages',
       'Docker',
+      'Vitest',
+      'GitHub Actions',
     ],
     summary:
       'Plataforma offline-first para organizar uma estante de mídia e acompanhar a de outras pessoas, com app web, app mobile e backend Supabase.',
@@ -55,7 +57,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      'App web com mais de 560 arquivos de teste',
+      'App web com mais de 560 arquivos de teste, com Vitest',
       'App mobile com mais de 130 arquivos de teste',
       'Pipeline de CI/CD com orçamento de bundle',
       'Em produção em estanty.com.br',
@@ -72,7 +74,7 @@ export const projects: Project[] = [
     category: 'App desktop em Rust (Tauri + WebAssembly)',
     period: pending('período do projeto'),
     featured: true,
-    role: pending('papel no projeto'),
+    role: 'Projeto próprio',
     stack: ['Rust', 'Tauri 2', 'Leptos', 'WebAssembly', 'Trunk', 'Playwright', 'GitHub Actions'],
     summary:
       'App desktop para Street Fighter 6 e Guilty Gear -Strive-: guia de lutadores, 475 combos em escada de dificuldade e um Treino que mostra onde o combo quebrou.',
@@ -120,13 +122,13 @@ export const projects: Project[] = [
     category: 'Web app multi-jogos e motor de otimização',
     period: pending('período do projeto'),
     featured: true,
-    role: pending('papel no projeto'),
+    role: 'Projeto próprio',
     stack: ['React', 'TypeScript', 'Vite', 'Cloudflare Pages', 'Cloudflare Functions'],
     summary:
       'Hub web para vários jogos com um otimizador de builds, em React e TypeScript no Cloudflare Pages, coberto por 295 testes automatizados.',
     problem: [
       'O Helper reúne ferramentas para mais de um jogo em um único app web. A principal delas é o ZZZ Otimizador, um motor de otimização de builds.',
-      pending('qual problema dos jogadores o otimizador resolve'),
+      'O otimizador calcula a melhor build de um personagem, sozinho ou dentro de um time, e é inspirado no Fribbels HSR Optimizer.',
     ],
     decisions: [
       {
@@ -158,70 +160,80 @@ export const projects: Project[] = [
   },
   {
     slug: 'dinero-quant-lab',
-    title: 'Dinero Quant Lab (v4-BR)',
-    tagline: 'Laboratório de pesquisa quantitativa para o mercado brasileiro.',
-    category: 'Engenharia de dados e pesquisa quantitativa',
+    title: 'Dinero Quant Lab',
+    tagline: 'Laboratório de pesquisa e testes para o mercado Spot BRL da Binance.',
+    category: 'Pesquisa quantitativa e engenharia de dados',
     period: pending('período do projeto'),
     featured: true,
-    role: pending('papel no projeto'),
-    stack: ['Python', 'CLI', 'Servidor MCP', 'Dinero View AI Assistant'],
+    role: 'Projeto próprio',
+    stack: ['Python', 'Pandas', 'NumPy', 'CLI', 'Servidor MCP', 'GitHub Actions'],
     summary:
-      'Laboratório em Python para validar estratégias e carteiras multiativos brasileiras, com motor de rendimento em CDI/Selic, CLI e servidor MCP.',
+      'Software em Python e Pandas para pesquisar e testar estratégias no mercado Spot BRL da Binance, com validação estatística em 4 etapas e testes automatizados no GitHub Actions.',
     problem: [
-      'O Dinero Quant Lab (v4-BR) é um laboratório de pesquisa quantitativa voltado a ativos brasileiros.',
-      'Ele calcula rendimentos com base em CDI/Selic e valida estratégias e carteiras multiativos.',
+      'O Dinero é um software de pesquisa e testes para o mercado Spot BRL da Binance (pares como BTCBRL, ETHBRL e SOLBRL, só compra e sem alavancagem).',
+      'A missão é descobrir, testar e rejeitar estratégias fracas. O projeto nunca envia ordens reais.',
       pending('motivação do projeto: que pergunta de pesquisa ele responde'),
     ],
     decisions: [
       {
-        title: 'Motor de rendimento em CDI/Selic',
-        detail: 'Os rendimentos são calculados a partir das taxas de referência brasileiras, CDI e Selic.',
-      },
-      {
-        title: 'Interface de linha de comando',
-        detail: 'As validações de estratégias e carteiras são executadas por uma CLI.',
-      },
-      {
-        title: 'Servidor MCP',
+        title: 'Validação em 4 etapas (Gates)',
         detail:
-          'O projeto inclui um servidor MCP e o Dinero View AI Assistant, que permitem consultar o laboratório a partir de um assistente de IA.',
+          'Uma estratégia só passa se mostrar platô estável no período de treino, resistir a permutações dos preços (OHLC), ficar positiva fora da amostra (walk-forward) contra o Buy & Hold em reais e resistir a permutações também no walk-forward.',
+      },
+      {
+        title: 'Zero look-ahead, com teste',
+        detail:
+          'Os sinais só usam dados de barras já fechadas. Um teste dedicado confere isso para todas as estratégias.',
+      },
+      {
+        title: 'Caixa rendendo CDI/Selic',
+        detail:
+          'No módulo brasileiro, o dinheiro fora do ativo de risco rende CDI/Selic, e os Gates medem o excesso de retorno sobre o CDI. Ficar parado no CDI não conta como estratégia.',
+      },
+      {
+        title: 'CLI e servidor MCP',
+        detail:
+          'O laboratório roda por uma interface de linha de comando (backtest, gates e lotes) e por um servidor MCP, que o expõe a assistentes de IA.',
       },
     ],
-    highlights: ['66 testes unitários', 'CLI para validação de estratégias e carteiras', 'Servidor MCP'],
+    highlights: [
+      'Mais de 60 testes automatizados',
+      'Teste de zero look-ahead para todas as estratégias',
+      'Validação com dados congelados do BCB (Selic/CDI) e da Binance',
+      'Testes automatizados no GitHub Actions',
+    ],
     repoUrl: 'https://github.com/PietroPasqual/dinero',
     status: 'codigo-aberto',
     identity: { cover: 'curve', color: '#10b981' },
   },
   {
-    slug: 'tomei-o-remedio',
-    title: 'Tomei o remédio?',
-    tagline: 'PWA de lembrete de medicação.',
-    category: 'Projeto complementar (PWA)',
+    slug: 'dosed',
+    title: 'dosed',
+    tagline: 'App para marcar os remédios do dia, receber lembretes e ver tudo num calendário.',
+    category: 'App web com banco de dados',
     period: pending('período do projeto'),
     featured: false,
-    role: pending('papel no projeto'),
-    stack: ['JavaScript', 'Service Worker', 'localStorage', 'Java', 'PostgreSQL', 'Vercel', 'Render'],
-    summary:
-      'PWA de lembrete de medicação com design neo-brutalista, Service Worker, localStorage e backend em Java com PostgreSQL.',
-    problem: ['Tomei o remédio? é um PWA para lembrar de tomar medicamentos.', pending('motivação do projeto')],
+    role: 'Projeto próprio',
+    stack: ['Supabase', 'Vercel'],
+    summary: 'App para registrar os remédios tomados, no ar na Vercel e com banco de dados no Supabase.',
+    problem: [
+      'O dosed ajuda a não esquecer remédios: marque cada remédio do dia, receba lembretes e veja tudo num calendário.',
+      pending('motivação do projeto'),
+    ],
     decisions: [
       {
-        title: 'PWA com Service Worker e localStorage',
-        detail: 'O app é instalável como PWA, usa Service Worker e guarda dados no localStorage do navegador.',
+        title: 'Supabase como banco de dados',
+        detail: 'Os remédios tomados ficam registrados em um banco de dados no Supabase.',
       },
       {
-        title: 'Backend em Java com PostgreSQL',
-        detail: 'O backend é escrito em Java e persiste os dados em PostgreSQL.',
-      },
-      {
-        title: 'Design neo-brutalista',
-        detail: 'A interface segue uma linguagem visual neo-brutalista.',
+        title: 'Publicado na Vercel',
+        detail: 'O app está no ar em tomei-remedio-estanty.vercel.app.',
       },
     ],
-    highlights: ['Hospedagem em Vercel e Render'],
-    liveUrl: pending('URL da demo'),
+    highlights: ['No ar e com dados persistidos no Supabase'],
+    liveUrl: 'https://tomei-remedio-estanty.vercel.app',
     repoUrl: pending('URL do repositório'),
-    status: 'a-confirmar',
+    status: 'no-ar',
     identity: { cover: 'brutal', color: '#ffd23f' },
   },
 ]
