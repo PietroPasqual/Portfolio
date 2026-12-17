@@ -95,18 +95,18 @@ export function Hero() {
 
           <span aria-hidden="true" className="hero-rule mt-8 block h-[3px] w-24 origin-left rounded-full bg-[image:var(--signature)]" />
 
-          <p className="hero-rise mt-6 text-xl leading-snug font-medium [font-stretch:92%] sm:text-2xl">{profile.role}</p>
-          <p className="hero-rise mt-3 max-w-[54ch] text-lg text-muted" style={{ '--d': '540ms' } as Vars}>
+          <p className="hero-rise mt-6 text-xl leading-snug font-medium [font-stretch:92%] sm:text-2xl" style={{ '--d': '0ms' } as Vars}>{profile.role}</p>
+          <p className="hero-rise mt-3 max-w-[54ch] text-lg text-muted" style={{ '--d': '70ms' } as Vars}>
             {profile.summary}
           </p>
 
-          <p className="hero-rise mt-4 inline-flex items-center gap-1.5 text-sm text-muted" style={{ '--d': '600ms' } as Vars}>
+          <p className="hero-rise mt-4 inline-flex items-center gap-1.5 text-sm text-muted" style={{ '--d': '130ms' } as Vars}>
             <MapPin aria-hidden="true" size={15} />
             <span className="sr-only">{ui.hero.location}: </span>
             {profile.location}
           </p>
 
-          <div className="hero-rise mt-9 flex flex-wrap gap-3" style={{ '--d': '680ms' } as Vars}>
+          <div className="hero-rise mt-9 flex flex-wrap gap-3" style={{ '--d': '190ms' } as Vars}>
             <Link to={{ pathname: '/', hash: '#projetos' }} className={buttonPrimary}>
               <ArrowDown aria-hidden="true" size={18} />
               {ui.hero.seeProjects}

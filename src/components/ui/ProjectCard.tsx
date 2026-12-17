@@ -39,7 +39,7 @@ function CardExternalLink({ href, label, icon }: { href: string; label: string; 
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent"
+      className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent sm:min-h-0"
     >
       {icon}
       {label}

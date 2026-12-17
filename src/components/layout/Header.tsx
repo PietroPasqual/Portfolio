@@ -13,10 +13,14 @@ const sections = [
   { hash: '#contato', label: ui.nav.contact },
 ] as const
 
+/** Sem currículo publicado, o item não aparece no site (só no desenvolvimento, como lembrete). */
+const hasCv = !isPending(profile.cvUrl) || import.meta.env.DEV
+
 const navLink = 'rounded-sm py-1 text-[0.95rem] text-muted transition-colors hover:text-fg'
 
 function CvLink({ className, onClick }: { className: string; onClick?: () => void }) {
   if (isPending(profile.cvUrl)) {
+    if (!import.meta.env.DEV) return null
     return (
       <span className={`${className} cursor-not-allowed opacity-60`} aria-disabled="true" title={profile.cvUrl}>
         {ui.nav.cv}
@@ -61,7 +65,7 @@ export function Header() {
   )
 
   return (
-    <header className="sticky top-0 z-20 border-b border-border bg-bg/90 backdrop-blur-sm">
+    <header className="sticky top-0 z-20 border-b border-border bg-bg/95">
       <div className={`${container} flex h-16 items-center justify-between gap-4`}>
         <Link to="/" className="rounded-sm text-xl font-bold tracking-tight [font-stretch:80%]">
           {profile.name}
@@ -76,9 +80,11 @@ export function Header() {
                 </Link>
               </li>
             ))}
-            <li>
-              <CvLink className={navLink} />
-            </li>
+            {hasCv && (
+              <li>
+                <CvLink className={navLink} />
+              </li>
+            )}
           </ul>
           {themeButton}
         </nav>
@@ -107,9 +113,11 @@ export function Header() {
               </Link>
             </li>
           ))}
-          <li>
-            <CvLink className="block py-3 text-lg" onClick={closeMenu} />
-          </li>
+          {hasCv && (
+            <li>
+              <CvLink className="block py-3 text-lg" onClick={closeMenu} />
+            </li>
+          )}
         </ul>
       </nav>
     </header>

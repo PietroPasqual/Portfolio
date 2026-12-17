@@ -43,7 +43,7 @@
   }
 
   .js [data-reveal].is-in {
-    animation: rise 0.7s var(--ease-out) var(--reveal-delay, 0ms) backwards;
+    animation: rise 0.6s var(--ease-out) var(--reveal-delay, 0ms) backwards;
   }
 
   /* ---------- cada página entra com um fade curto ---------- */
@@ -58,12 +58,12 @@
   /* ---------- hero: o nome sobe palavra por palavra ---------- */
   .hero-word {
     display: inline-block;
-    animation: word 0.9s var(--ease-out) backwards;
-    animation-delay: calc(var(--w) * 90ms + 80ms);
+    animation: word 0.7s var(--ease-out) backwards;
+    animation-delay: calc(var(--w) * 70ms + 40ms);
   }
 
   .hero-rise {
-    animation: rise 0.8s var(--ease-out) backwards;
+    animation: rise-soft 0.65s var(--ease-out) backwards;
     animation-delay: var(--d, 450ms);
   }
 
@@ -105,7 +105,6 @@
   from {
     opacity: 0;
     translate: 0 24px;
-    filter: blur(6px);
   }
 }
 
@@ -115,11 +114,17 @@
   }
 }
 
+/* O título e o texto de abertura sobem sem passar por opacidade 0: o texto já
+   está pintado no primeiro quadro (carregamento percebido e LCP mais rápidos). */
 @keyframes word {
   from {
-    opacity: 0;
     translate: 0 0.45em;
-    filter: blur(8px);
+  }
+}
+
+@keyframes rise-soft {
+  from {
+    translate: 0 16px;
   }
 }
 

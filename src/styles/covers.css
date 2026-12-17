@@ -484,6 +484,16 @@
   transition: translate 0.9s var(--ease-out);
 }
 
+.pull-card.is-gold::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--rc);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .pull-rays {
   position: absolute;
   left: 50%;
@@ -680,6 +690,15 @@
   box-shadow:
     0 0 0 4px rgb(147 197 253 / 0.3),
     0 0 1.2rem 2px rgb(41 98 255 / 0.8);
+}
+
+.curve-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid rgb(147 197 253 / 0.8);
+  border-radius: 50%;
+  opacity: 0;
 }
 
 .curve-label {
@@ -1149,12 +1168,13 @@
   }
 
   :is(.is-in, .cover-live) .pull-card.is-gold {
-    animation:
-      pull-flip 0.6s var(--ease-out) backwards,
-      pull-aura 1.4s ease-out;
-    animation-delay:
-      calc(var(--reveal-delay, 0ms) + 150ms + var(--i) * 90ms),
-      calc(var(--reveal-delay, 0ms) + 650ms + var(--i) * 90ms);
+    animation: pull-flip 0.6s var(--ease-out) backwards;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 150ms + var(--i) * 90ms);
+  }
+
+  :is(.is-in, .cover-live) .pull-card.is-gold::after {
+    animation: cv-ring-out 1.2s ease-out backwards;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 650ms + var(--i) * 90ms);
   }
 
   :is(.is-in, .cover-live) .pull-foil::after {
@@ -1194,10 +1214,13 @@
   }
 
   :is(.is-in, .cover-live) .curve-dot {
-    animation:
-      fade-in 0.5s ease-out backwards,
-      cv-ping 2.4s ease-out 2;
-    animation-delay: calc(var(--reveal-delay, 0ms) + 1800ms), calc(var(--reveal-delay, 0ms) + 2300ms);
+    animation: fade-in 0.5s ease-out backwards;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 1800ms);
+  }
+
+  :is(.is-in, .cover-live) .curve-dot::after {
+    animation: cv-ring-out 2.4s ease-out 2 backwards;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 2300ms);
   }
 
   /* dosed */
@@ -1258,6 +1281,17 @@
   }
 }
 
+@keyframes cv-ring-out {
+  from {
+    opacity: 0.85;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+
 @keyframes cv-grow {
   from {
     scale: 0 1;
@@ -1280,19 +1314,6 @@
 @keyframes cv-sweep {
   from {
     translate: 0 0;
-  }
-}
-
-@keyframes cv-ping {
-  from {
-    box-shadow:
-      0 0 0 0 rgb(16 185 129 / 0.5),
-      0 0 1.2rem 2px rgb(16 185 129 / 0.7);
-  }
-  to {
-    box-shadow:
-      0 0 0 18px rgb(16 185 129 / 0),
-      0 0 1.2rem 2px rgb(16 185 129 / 0.7);
   }
 }
 
@@ -1350,19 +1371,6 @@
   from {
     opacity: 0;
     transform: rotateY(90deg) translateY(10%);
-  }
-}
-
-@keyframes pull-aura {
-  0% {
-    box-shadow:
-      0 0 2rem -0.2rem var(--rc),
-      0 0 0 0 color-mix(in srgb, var(--rc) 85%, transparent);
-  }
-  100% {
-    box-shadow:
-      0 0 2rem -0.2rem var(--rc),
-      0 0 0 22px transparent;
   }
 }
 

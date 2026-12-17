@@ -12,12 +12,13 @@ interface ActionLinkProps {
 }
 
 /**
- * Link de ação externo. Se o destino ainda é um marcador [PREENCHER],
- * renderiza um item desabilitado que mostra o marcador no title,
- * em vez de um link quebrado.
+ * Link de ação externo. Se o destino ainda é um marcador [PREENCHER], no
+ * desenvolvimento mostra um item desabilitado com o marcador no title; no site
+ * publicado o botão simplesmente não aparece (nada de botão quebrado).
  */
 export function ActionLink({ href, children, icon, variant = 'secondary', download = false }: ActionLinkProps) {
   if (href === undefined || isPending(href)) {
+    if (!import.meta.env.DEV) return null
     return (
       <span className={buttonPending} aria-disabled="true" title={href ?? ui.pendingLink} data-pending="true">
         {icon}
