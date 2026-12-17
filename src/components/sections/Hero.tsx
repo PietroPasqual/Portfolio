@@ -79,6 +79,13 @@ export function Hero() {
     <section aria-labelledby="hero-titulo" className="overflow-x-clip">
       <div className={`${container} grid items-center gap-12 pt-14 pb-16 sm:pt-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-6 lg:pb-24`}>
         <div>
+          <p
+            className="hero-rise mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm font-medium"
+            style={{ '--d': '0ms' } as Vars}
+          >
+            <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
+            {profile.seeking}
+          </p>
           <h1
             id="hero-titulo"
             className="text-[clamp(3.75rem,12vw,9rem)] leading-[0.88] font-bold tracking-[-0.015em] [font-stretch:78%]"

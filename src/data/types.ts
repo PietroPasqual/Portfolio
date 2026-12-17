@@ -24,6 +24,8 @@ export interface Profile {
   role: string
   /** Resumo de duas linhas para o hero. */
   summary: string
+  /** Objetivo profissional, exibido em destaque no hero. */
+  seeking: string
   location: string
   email: string
   githubUrl: string

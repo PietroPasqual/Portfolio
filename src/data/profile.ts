@@ -5,6 +5,7 @@ export const profile: Profile = {
   role: 'Engenharia de Software · Desenvolvimento Web Full-Stack',
   summary:
     'Formado em Engenharia de Software pela UniCesumar (dez/2026). Desenvolvo e mantenho projetos próprios no ar com React, React Native e Supabase, com testes e CI no GitHub Actions.',
+  seeking: 'Em busca da primeira vaga em desenvolvimento de software',
   location: 'Maringá, PR',
   email: 'pietroyt12356@gmail.com',
   githubUrl: 'https://github.com/PietroPasqual',
@@ -27,6 +28,6 @@ export const profile: Profile = {
       items: ['Git', 'GitHub Actions', 'Vitest', 'Vercel', 'Cloudflare Pages', 'Docker', 'Jira'],
     },
   ],
-  contactHeadline: 'Busco uma vaga de início de carreira em desenvolvimento ou suporte técnico.',
+  contactHeadline: 'Busco minha primeira vaga como desenvolvedor.',
   contactText: 'O caminho mais rápido é o e-mail. Moro em Maringá, PR.',
 }
