@@ -1,4 +1,4 @@
-import { pending, type Project } from './types'
+import type { Project } from './types'
 
 /**
  * Estudos de caso. Só contém fatos fornecidos no plano do portfólio;
@@ -11,7 +11,7 @@ export const projects: Project[] = [
     title: 'Estanty (Minha Estante)',
     tagline: 'Estante de mídia com acompanhamento social, offline-first, na web e no celular.',
     category: 'Produto full-stack e mobile (offline-first)',
-    period: pending('período do projeto'),
+    period: 'jul/2026 – atual',
     featured: true,
     role: 'Projeto próprio: desenvolvimento e manutenção',
     stack: [
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     problem: [
       'A Estanty é uma plataforma de estante de mídia com acompanhamento social, publicada em estanty.com.br.',
       'O requisito central é ser offline-first: a experiência precisa continuar utilizável sem conexão, tanto no navegador quanto no app mobile.',
-      pending('motivação do projeto: qual dor real ele resolve'),
+      'Nasceu de um problema meu: eu precisava de um lugar para salvar as obras que acompanho.',
     ],
     decisions: [
       {
@@ -63,7 +63,7 @@ export const projects: Project[] = [
       'Em produção em estanty.com.br',
     ],
     liveUrl: 'https://estanty.com.br',
-    repoUrl: pending('URL do repositório, se público'),
+    repoUrl: 'https://github.com/PietroPasqual/minha-estante',
     status: 'no-ar',
     identity: { cover: 'shelf', color: '#f0a521' },
   },
@@ -72,7 +72,7 @@ export const projects: Project[] = [
     title: 'Hit Confirm',
     tagline: 'App para PC que ensina combos de jogos de luta e lê o seu controle enquanto você treina.',
     category: 'App desktop em Rust (Tauri + WebAssembly)',
-    period: pending('período do projeto'),
+    period: 'dez/2026 – atual',
     featured: true,
     role: 'Projeto próprio',
     stack: ['Rust', 'Tauri 2', 'Leptos', 'WebAssembly', 'Trunk', 'Playwright', 'GitHub Actions'],
@@ -81,6 +81,7 @@ export const projects: Project[] = [
     problem: [
       'O Hit Confirm é um app para PC de apoio ao Street Fighter 6 e ao Guilty Gear -Strive-: configurações de teclado, controle e hitbox, guia dos personagens e combos para treinar, com marcação de progresso.',
       'O nome vem do termo dos jogos de luta para confirmar que o golpe acertou antes de completar o combo. É isso que a tela de Treino ajuda a praticar: ela lê o teclado, o controle ou a hitbox enquanto você joga e mostra em que passo o combo quebrou e por quê (direção faltando, botão errado ou demora entre golpes).',
+      'Criei o Hit Confirm para me ajudar, no futuro, com os jogos de luta: treinar combos e saber onde errei.',
       'Funciona offline. É um projeto de fã, gratuito e sem vínculo com a Capcom ou com a Arc System Works.',
     ],
     decisions: [
@@ -120,7 +121,7 @@ export const projects: Project[] = [
     title: 'Helper / ZZZ Otimizador',
     tagline: 'Hub web multi-jogos com um motor de otimização de builds.',
     category: 'Web app multi-jogos e motor de otimização',
-    period: pending('período do projeto'),
+    period: 'nov/2026 – atual',
     featured: true,
     role: 'Projeto próprio',
     stack: ['React', 'TypeScript', 'Vite', 'Cloudflare Pages', 'Cloudflare Functions'],
@@ -129,6 +130,7 @@ export const projects: Project[] = [
     problem: [
       'O Helper reúne ferramentas para mais de um jogo em um único app web. A principal delas é o ZZZ Otimizador, um motor de otimização de builds.',
       'O otimizador calcula a melhor build de um personagem, sozinho ou dentro de um time, e é inspirado no Fribbels HSR Optimizer.',
+      'O projeto nasceu para testar os meus limites: juntar vários jogos num app só e construir um motor de otimização de builds.',
     ],
     decisions: [
       {
@@ -152,10 +154,9 @@ export const projects: Project[] = [
       'Busca global por atalho (Ctrl+K)',
       'Proxy de API em Cloudflare Functions',
     ],
-    liveUrl: pending('URL do Cloudflare Pages'),
-    // Atenção: este repositório está privado no GitHub; o link só funciona para quem tem acesso.
-    repoUrl: 'https://github.com/PietroPasqual/otimizador',
-    status: 'codigo-aberto',
+    liveUrl: 'https://otimizador.pages.dev',
+    // O repositório (PietroPasqual/otimizador) é privado: sem link de código enquanto for.
+    status: 'no-ar',
     identity: { cover: 'pull', color: '#b884ff' },
   },
   {
@@ -163,7 +164,7 @@ export const projects: Project[] = [
     title: 'Dinero Quant Lab',
     tagline: 'Laboratório de pesquisa e testes para o mercado Spot BRL da Binance.',
     category: 'Pesquisa quantitativa e engenharia de dados',
-    period: pending('período do projeto'),
+    period: 'nov/2026 – atual',
     featured: true,
     role: 'Projeto próprio',
     stack: ['Python', 'Pandas', 'NumPy', 'CLI', 'Servidor MCP', 'GitHub Actions'],
@@ -172,7 +173,7 @@ export const projects: Project[] = [
     problem: [
       'O Dinero é um software de pesquisa e testes para o mercado Spot BRL da Binance (pares como BTCBRL, ETHBRL e SOLBRL, só compra e sem alavancagem).',
       'A missão é descobrir, testar e rejeitar estratégias fracas. O projeto nunca envia ordens reais.',
-      pending('motivação do projeto: que pergunta de pesquisa ele responde'),
+      'Nasceu para testar os meus limites, desta vez em pesquisa quantitativa e engenharia de dados.',
     ],
     decisions: [
       {
@@ -207,18 +208,70 @@ export const projects: Project[] = [
     identity: { cover: 'curve', color: '#10b981' },
   },
   {
+    slug: 'existus-rpg',
+    title: 'Existus RPG',
+    tagline: 'Campanhas, fichas e mesa virtual para o sistema de RPG de um amigo.',
+    category: 'Web app interativo (RPG de mesa)',
+    period: 'out/2026',
+    featured: false,
+    role: 'Desenvolvedor do site, feito para um amigo que criou o sistema de RPG',
+    stack: ['TypeScript', 'Vite', 'Supabase', 'Vitest', 'GitHub Pages', 'GitHub Actions'],
+    summary:
+      'Site de campanhas, fichas de personagem e mesa virtual para o sistema de RPG de um amigo, com campanhas online no Supabase e mais de 700 testes automatizados.',
+    problem: [
+      'O Existus RPG é um sistema de RPG de mesa criado por um amigo meu. Fiz o site dele: as campanhas e os personagens de cada uma ficam no centro, com um Livro de Regras e uma Mesa do Mestre para conduzir a sessão.',
+      'Quem joga cria o personagem em etapas e escolhe os caminhos de poder. Quem mestra cria a campanha e passa um código para os jogadores pedirem para entrar.',
+    ],
+    decisions: [
+      {
+        title: 'Mesa do Mestre dentro do navegador',
+        detail:
+          'Mapa em grade com terreno, objetos, névoa, régua, tokens e dados, inclusive rolagem secreta. A arte em pixel é desenhada em código, sem imagens externas.',
+      },
+      {
+        title: 'Janela dos jogadores só com o que é público',
+        detail:
+          'A tela dos jogadores esconde o que está sob a névoa: tokens e objetos ocultos somem e o terreno coberto é apagado do que é enviado.',
+      },
+      {
+        title: 'Campanhas online com autorização do mestre',
+        detail:
+          'O mestre passa um código de 8 letras e o jogador pede para entrar. As regras de acesso ficam no banco (Supabase) e têm um script de verificação: pedido pendente não vê a mesa, só o mestre autoriza e o jogador autorizado só lê.',
+      },
+      {
+        title: 'Celular é sempre jogador',
+        detail: 'No celular aparece só a parte do jogador. A Mesa do Mestre abre no computador, com o modo mestre ligado.',
+      },
+      {
+        title: 'Supabase gratuito sem pausar',
+        detail:
+          'Uma rotina no GitHub Actions faz uma consulta a cada 3 dias para o plano gratuito do Supabase não pausar o projeto.',
+      },
+    ],
+    highlights: [
+      'Mais de 700 testes automatizados com Vitest',
+      'Campanhas online com autorização do mestre e regras de acesso no banco',
+      'Publicação automática no GitHub Pages, com auditoria de dependências',
+      'Mesa do Mestre com mapa, névoa, tokens e dados',
+    ],
+    liveUrl: 'https://pietropasqual.github.io/Exitus/',
+    repoUrl: 'https://github.com/PietroPasqual/Exitus',
+    status: 'no-ar',
+    identity: { cover: 'grid', color: '#d4a853' },
+  },
+  {
     slug: 'dosed',
     title: 'dosed',
     tagline: 'App para marcar os remédios do dia, receber lembretes e ver tudo num calendário.',
     category: 'App web com banco de dados',
-    period: pending('período do projeto'),
+    period: 'out/2026 – atual',
     featured: false,
     role: 'Projeto próprio',
     stack: ['Supabase', 'Vercel'],
     summary: 'App para registrar os remédios tomados, no ar na Vercel e com banco de dados no Supabase.',
     problem: [
       'O dosed ajuda a não esquecer remédios: marque cada remédio do dia, receba lembretes e veja tudo num calendário.',
-      pending('motivação do projeto'),
+      'Foi mais um projeto para testar os meus limites: construir e publicar um app completo, com banco de dados.',
     ],
     decisions: [
       {
@@ -232,7 +285,7 @@ export const projects: Project[] = [
     ],
     highlights: ['No ar e com dados persistidos no Supabase'],
     liveUrl: 'https://tomei-remedio-estanty.vercel.app',
-    repoUrl: pending('URL do repositório'),
+    // O código fica no repositório PietroPasqual/existe, que é privado: sem link de código.
     status: 'no-ar',
     identity: { cover: 'brutal', color: '#ffd23f' },
   },

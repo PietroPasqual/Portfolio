@@ -8,7 +8,7 @@ export const profile: Profile = {
   location: 'Maringá, PR',
   email: 'pietroyt12356@gmail.com',
   githubUrl: 'https://github.com/PietroPasqual',
-  linkedinUrl: pending('URL do LinkedIn'),
+  linkedinUrl: 'https://www.linkedin.com/in/pietro-pasqual-00a9ab301',
   // Quando o PDF existir em public/cv-pietro-pasqual.pdf, troque por '/cv-pietro-pasqual.pdf'.
   cvUrl: pending('caminho em /public/cv-pietro-pasqual.pdf'),
   about:

@@ -362,6 +362,95 @@
   box-shadow: 3px 3px 0 #111;
 }
 
+/* ---------- Existus RPG ---------- */
+.cover-grid {
+  --gr-gold: #d4a853;
+  --gr-mana: #4cc3ff;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 11% 14%,
+    linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 11% 14%,
+    radial-gradient(70% 90% at 50% 50%, #14213d, #081426);
+}
+
+.gr-fog {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 70% at 0% 100%, #081426 35%, transparent 75%),
+    radial-gradient(40% 55% at 100% 0%, #081426 20%, transparent 70%);
+  pointer-events: none;
+}
+
+.gr-circle {
+  --size: min(34cqi, 11rem);
+  position: absolute;
+  left: calc(50% - var(--size) / 2);
+  top: calc(50% - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  overflow: visible;
+  fill: none;
+  stroke: var(--gr-mana);
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 0.45rem rgb(76 195 255 / 0.65));
+  transition: rotate 1s var(--ease-out);
+}
+
+.gr-ring,
+.gr-star {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linejoin: round;
+}
+
+.gr-core {
+  fill: #f2fbff;
+  stroke: none;
+}
+
+.gr-token {
+  position: absolute;
+  width: clamp(0.9rem, 6.4cqi, 1.6rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #081426;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.gr-t1 {
+  left: 15%;
+  top: 28%;
+  background: var(--gr-gold);
+}
+
+.gr-t2 {
+  right: 16%;
+  bottom: 24%;
+  background: var(--gr-mana);
+}
+
+.gr-t3 {
+  right: 22%;
+  top: 22%;
+  background: #e4572e;
+}
+
+:is(a, article):hover .cover-grid .gr-circle,
+.cover-grid:hover .gr-circle {
+  rotate: 36deg;
+}
+
+:is(a, article):hover .cover-grid .gr-t1,
+.cover-grid:hover .gr-t1 {
+  transform: translate(60%, 30%);
+}
+
+:is(a, article):hover .cover-grid .gr-t2,
+.cover-grid:hover .gr-t2 {
+  transform: translate(-70%, -40%);
+}
+
 /* ==========================================================================
    Entradas (só quando o movimento é permitido)
    ========================================================================== */
@@ -424,6 +513,31 @@
   :is(.is-in, .cover-live) .brutal-check path {
     animation: check-draw 0.45s ease-out backwards;
     animation-delay: calc(var(--reveal-delay, 0ms) + 600ms);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.is-in, .cover-live) .gr-ring,
+  :is(.is-in, .cover-live) .gr-star {
+    animation: curve-draw 1.3s var(--ease-io) backwards;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 150ms);
+  }
+
+  :is(.is-in, .cover-live) .gr-core {
+    animation: fade-in 0.5s ease-out backwards;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 1100ms);
+  }
+
+  :is(.is-in, .cover-live) .gr-token {
+    animation: gr-token-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 500ms + var(--i) * 140ms);
+  }
+}
+
+@keyframes gr-token-in {
+  from {
+    scale: 0;
+    opacity: 0;
   }
 }
 

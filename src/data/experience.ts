@@ -1,4 +1,4 @@
-import { pending, type TimelineItem } from './types'
+import type { TimelineItem } from './types'
 
 /** Formação e trajetória, da mais recente para a mais antiga (conforme o currículo). */
 export const experience: TimelineItem[] = [
@@ -15,14 +15,6 @@ export const experience: TimelineItem[] = [
     organization: 'Dasa · Maringá, PR',
     description:
       'Recepcionei clientes e os auxiliei com suas solicitações, contribuindo para a satisfação com o atendimento. Apoiei a equipe nas tarefas diárias para manter a agilidade do serviço.',
-  },
-  {
-    period: pending('período'),
-    title: 'Projeto de extensão DB1',
-    organization: 'UniCesumar',
-    description:
-      'Integrante do grupo 4 do Módulo de Gestão Acadêmica (MDGA): desenvolvi as fichas clínicas e o relatório evolutivo do paciente, com sprints no Jira, pull requests e code review.',
-    tags: ['Jira', 'Pull requests', 'Code review'],
   },
   {
     period: 'fev/2023 – dez/2026',

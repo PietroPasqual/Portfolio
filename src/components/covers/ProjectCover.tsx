@@ -132,6 +132,24 @@ function BrutalCover() {
   )
 }
 
+/* Existus RPG: mesa do mestre (grade, névoa, tokens) com um círculo mágico, nas cores do site: azul-noite, ouro e mana. */
+function GridCover() {
+  return (
+    <>
+      <span className="gr-fog" />
+      <svg className="gr-circle" viewBox="0 0 200 200">
+        <circle className="gr-ring" pathLength={1} cx="100" cy="100" r="92" />
+        <circle className="gr-ring" pathLength={1} cx="100" cy="100" r="76" />
+        <polygon className="gr-star" pathLength={1} points="100,28 142.3,158.2 31.5,77.8 168.5,77.8 57.7,158.2" />
+        <circle className="gr-core" cx="100" cy="100" r="9" />
+      </svg>
+      <span className="gr-token gr-t1" style={{ '--i': 0 } as Vars} />
+      <span className="gr-token gr-t2" style={{ '--i': 1 } as Vars} />
+      <span className="gr-token gr-t3" style={{ '--i': 2 } as Vars} />
+    </>
+  )
+}
+
 interface ProjectCoverProps {
   project: Project
   className?: string
@@ -151,6 +169,7 @@ export function ProjectCover({ project, className = '' }: ProjectCoverProps) {
       {cover === 'pull' && <PullCover />}
       {cover === 'curve' && <CurveCover />}
       {cover === 'brutal' && <BrutalCover />}
+      {cover === 'grid' && <GridCover />}
     </div>
   )
 }
