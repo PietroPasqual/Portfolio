@@ -327,6 +327,22 @@ function GridCover() {
   )
 }
 
+function PulseCover() {
+  return (
+    <>
+      <svg className="pl-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline pathLength="1" points="0,64 20,64 25,52 30,74 36,40 41,64 66,64 70,58 74,68 78,64 100,64" />
+      </svg>
+      <span className="pl-rows">
+        <span className="pl-row" style={{ '--c': '#10b981', '--w': '82%', '--i': 0 } as Vars} />
+        <span className="pl-row" style={{ '--c': '#fbbf24', '--w': '54%', '--i': 1 } as Vars} />
+        <span className="pl-row" style={{ '--c': '#f43f5e', '--w': '30%', '--i': 2 } as Vars} />
+      </span>
+      <span className="pl-hook">HMAC</span>
+    </>
+  )
+}
+
 interface ProjectCoverProps {
   project: Project
   className?: string
@@ -350,6 +366,7 @@ export function ProjectCover({ project, className = '', shared = false }: Projec
       {cover === 'curve' && <CurveCover />}
       {cover === 'brutal' && <BrutalCover />}
       {cover === 'grid' && <GridCover />}
+      {cover === 'pulse' && <PulseCover />}
     </div>
   )
 }

@@ -208,6 +208,50 @@ export const projects: Project[] = [
     identity: { cover: 'curve', color: '#10b981' },
   },
   {
+    slug: 'relaypulse',
+    title: 'RelayPulse',
+    tagline: 'Monitoramento de uptime e entrega confiável de webhooks, com API em Rust e painel em React.',
+    category: 'API multi-tenant e observabilidade',
+    period: 'dez/2026 – atual',
+    featured: false,
+    role: 'Projeto próprio: API e painel web',
+    stack: ['Rust', 'Axum', 'PostgreSQL', 'React', 'TypeScript', 'Vite'],
+    summary:
+      'API multi-tenant em Rust que monitora endpoints e entrega webhooks assinados com HMAC, com retentativas e fila de mortos, além de um painel em React.',
+    problem: [
+      'Sem monitoramento ativo, uma API pode cair sem que o time saiba até o cliente reclamar.',
+      'Webhooks são fáceis de perder: se o destino está fora do ar ou lento, o evento some, sem fila, sem retentativa e sem histórico para depurar.',
+      'O RelayPulse junta as duas partes numa plataforma só, com isolamento por organização, papéis de acesso e trilha de auditoria.',
+    ],
+    decisions: [
+      {
+        title: 'Entrega de webhooks com retentativa controlada',
+        detail:
+          'Retentativas com backoff exponencial e jitter, fila de mortos (DLQ) para eventos que esgotam as tentativas e circuit breaker para não insistir num destino fora do ar.',
+      },
+      {
+        title: 'Isolamento por organização no próprio banco',
+        detail:
+          'Row Level Security no PostgreSQL, com a aplicação conectando em papéis separados (aplicação, worker e público) para que uma consulta não alcance dados de outra organização.',
+      },
+      {
+        title: 'Proteção contra SSRF e webhooks assinados',
+        detail:
+          'Alvos de monitoramento privados ou de loopback ficam bloqueados por padrão, e cada webhook sai assinado com HMAC-SHA256 para o destinatário validar a origem.',
+      },
+    ],
+    highlights: [
+      'Webhooks assinados com HMAC-SHA256',
+      'Retentativas com backoff e jitter, fila de mortos e replay',
+      'Papéis Owner, Admin, Developer e Viewer',
+      'Modo demo sem backend, com dados de exemplo',
+    ],
+    liveUrl: 'https://pietropasqual.github.io/RelayPulse/',
+    repoUrl: 'https://github.com/PietroPasqual/relaypulse',
+    status: 'no-ar',
+    identity: { cover: 'pulse', color: '#34d399' },
+  },
+  {
     slug: 'existus-rpg',
     title: 'Existus RPG',
     tagline: 'Campanhas, fichas e mesa virtual para o sistema de RPG de um amigo.',

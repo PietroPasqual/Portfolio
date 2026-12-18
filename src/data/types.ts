@@ -47,7 +47,7 @@ export interface Decision {
 export type ProjectStatus = 'no-ar' | 'codigo-aberto' | 'em-equipe' | 'a-confirmar'
 
 /** Capa ilustrada: cada projeto é desenhado no idioma visual do próprio produto. */
-export type ProjectCover = 'shelf' | 'versus' | 'pull' | 'curve' | 'brutal' | 'grid'
+export type ProjectCover = 'shelf' | 'versus' | 'pull' | 'curve' | 'brutal' | 'grid' | 'pulse'
 
 export interface ProjectIdentity {
   cover: ProjectCover

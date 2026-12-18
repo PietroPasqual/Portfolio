@@ -1399,3 +1399,107 @@
     stroke-dashoffset: 1;
   }
 }
+
+/* ---------- RelayPulse ---------- */
+.cover-pulse {
+  --pl-green: #34d399;
+  background:
+    linear-gradient(rgb(52 211 153 / 0.06) 1px, transparent 1px) 0 0 / 100% 12.5%,
+    radial-gradient(80% 90% at 30% 20%, #0f3b2c, #03150e 72%);
+}
+
+.pl-line {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 18%;
+  height: 46%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--pl-green);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 6px rgb(52 211 153 / 0.5));
+}
+
+.pl-rows {
+  position: absolute;
+  right: 8%;
+  bottom: 13%;
+  width: 46%;
+  display: grid;
+  gap: 5cqi;
+}
+
+.pl-row {
+  --w: 50%;
+  display: flex;
+  align-items: center;
+  gap: 3cqi;
+  height: 7cqi;
+}
+
+.pl-row::before {
+  content: '';
+  flex: none;
+  width: 7cqi;
+  height: 7cqi;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.12), 0 0 10px var(--c);
+}
+
+.pl-row::after {
+  content: '';
+  flex: 1;
+  height: 2.4cqi;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--c) 0 var(--w), rgb(255 255 255 / 0.12) var(--w));
+}
+
+.pl-hook {
+  position: absolute;
+  left: 8%;
+  bottom: 13%;
+  padding: 2.4cqi 4cqi;
+  border: 1px solid rgb(52 211 153 / 0.6);
+  border-radius: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.6rem, 2.8cqi, 0.8rem);
+  line-height: 1;
+  color: var(--pl-green);
+  background: rgb(3 21 14 / 0.85);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.is-in, .cover-live) .pl-line {
+    animation: pl-draw 1.5s var(--ease-io) backwards;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 120ms);
+  }
+
+  :is(.is-in, .cover-live) .pl-row {
+    animation: pl-in 0.6s var(--ease-out) backwards;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 500ms + var(--i) * 110ms);
+  }
+}
+
+@keyframes pl-draw {
+  from {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pl-in {
+  from {
+    transform: translateX(-10%);
+    opacity: 0;
+  }
+}
