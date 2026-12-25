@@ -57,13 +57,13 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      'App web com mais de 560 arquivos de teste, com Vitest',
-      'App mobile com mais de 130 arquivos de teste',
+      'App web com mais de 570 arquivos de teste, com Vitest',
+      'App mobile com mais de 170 arquivos de teste',
       'Pipeline de CI/CD com orçamento de bundle',
       'Em produção em estanty.com.br',
     ],
     liveUrl: 'https://estanty.com.br',
-    repoUrl: 'https://github.com/PietroPasqual/minha-estante',
+    // O repositório PietroPasqual/minha-estante é privado: sem link de código.
     status: 'no-ar',
     identity: { cover: 'shelf', color: '#f0a521' },
   },
@@ -77,12 +77,12 @@ export const projects: Project[] = [
     role: 'Projeto próprio',
     stack: ['Rust', 'Tauri 2', 'Leptos', 'WebAssembly', 'Trunk', 'Playwright', 'GitHub Actions'],
     summary:
-      'App desktop para Street Fighter 6 e Guilty Gear -Strive-: guia de lutadores, 475 combos em escada de dificuldade e um Treino que mostra onde o combo quebrou.',
+      'App desktop para cinco jogos de luta, de Street Fighter 6 a 2XKO: guia de 171 personagens, 1.841 combos em escada de dificuldade e um Treino que mostra onde o combo quebrou.',
     problem: [
-      'O Hit Confirm é um app para PC de apoio ao Street Fighter 6 e ao Guilty Gear -Strive-: configurações de teclado, controle e hitbox, guia dos personagens e combos para treinar, com marcação de progresso.',
+      'O Hit Confirm é um app para PC de apoio a cinco jogos de luta: Street Fighter 6, Tekken 8, Guilty Gear -Strive-, Granblue Fantasy Versus: Rising e 2XKO. Traz configurações de teclado, controle e hitbox, guia dos personagens e combos para treinar, com marcação de progresso.',
       'O nome vem do termo dos jogos de luta para confirmar que o golpe acertou antes de completar o combo. É isso que a tela de Treino ajuda a praticar: ela lê o teclado, o controle ou a hitbox enquanto você joga e mostra em que passo o combo quebrou e por quê (direção faltando, botão errado ou demora entre golpes).',
       'Criei o Hit Confirm para me ajudar, no futuro, com os jogos de luta: treinar combos e saber onde errei.',
-      'Funciona offline. É um projeto de fã, gratuito e sem vínculo com a Capcom ou com a Arc System Works.',
+      'Funciona offline. É um projeto de fã, gratuito e sem vínculo com a Capcom, a Bandai Namco, a Arc System Works, a Cygames ou a Riot Games.',
     ],
     decisions: [
       {
@@ -107,9 +107,9 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      '201 combos do Street Fighter 6 e 274 do Guilty Gear -Strive-, em escada de Fácil a Difícil',
-      '35 lutadores do Strive com guia completo',
-      '176 testes em Rust e mais de 100 testes de interface em Playwright',
+      '1.841 combos em cinco jogos, em escada de Fácil a Difícil',
+      '171 personagens com guia',
+      'Mais de 550 testes em Rust e mais de 440 testes de interface em Playwright',
       'CI com rustfmt, Clippy sem warnings, testes e build do instalador Windows (NSIS)',
     ],
     repoUrl: 'https://github.com/PietroPasqual/street',
@@ -119,16 +119,16 @@ export const projects: Project[] = [
   {
     slug: 'helper-otimizador',
     title: 'Helper / ZZZ Otimizador',
-    tagline: 'Hub web multi-jogos com um motor de otimização de builds.',
+    tagline: 'Guias e ferramentas para cinco jogos, com um motor de otimização de builds.',
     category: 'Web app multi-jogos e motor de otimização',
     period: 'nov/2026 – atual',
     featured: true,
     role: 'Projeto próprio',
-    stack: ['React', 'TypeScript', 'Vite', 'Cloudflare Pages', 'Cloudflare Functions'],
+    stack: ['React', 'TypeScript', 'Vite', 'Zustand', 'Cloudflare Pages', 'Cloudflare Functions', 'Vitest', 'GitHub Actions'],
     summary:
-      'Hub web para vários jogos com um otimizador de builds, em React e TypeScript no Cloudflare Pages, coberto por 295 testes automatizados.',
+      'Hub web com guias para cinco jogos e um otimizador de builds, em React e TypeScript no Cloudflare Pages, coberto por mais de 400 testes automatizados.',
     problem: [
-      'O Helper reúne ferramentas para mais de um jogo em um único app web. A principal delas é o ZZZ Otimizador, um motor de otimização de builds.',
+      'O Helper reúne guias e ferramentas para cinco jogos em um único app web: Zenless Zone Zero, Genshin Impact, Honkai: Star Rail, Arknights: Endfield e Silver Palace. A principal ferramenta é o ZZZ Otimizador, um motor de otimização de builds para o Zenless Zone Zero.',
       'O otimizador calcula a melhor build de um personagem, sozinho ou dentro de um time, e é inspirado no Fribbels HSR Optimizer.',
       'O projeto nasceu para testar os meus limites: juntar vários jogos num app só e construir um motor de otimização de builds.',
     ],
@@ -149,7 +149,8 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      '295 testes automatizados',
+      'Mais de 400 testes automatizados com Vitest',
+      'Guias de cinco jogos, cada um carregado só quando aberto',
       'Sete versões de estado com migração (v1 a v7)',
       'Busca global por atalho (Ctrl+K)',
       'Proxy de API em Cloudflare Functions',
@@ -162,24 +163,24 @@ export const projects: Project[] = [
   {
     slug: 'dinero-quant-lab',
     title: 'Dinero Quant Lab',
-    tagline: 'Laboratório de pesquisa e testes para o mercado Spot BRL da Binance.',
+    tagline: 'Laboratório que testa estratégias de investimento em reais, com um painel público dos resultados.',
     category: 'Pesquisa quantitativa e engenharia de dados',
     period: 'nov/2026 – atual',
     featured: true,
     role: 'Projeto próprio',
-    stack: ['Python', 'Pandas', 'NumPy', 'CLI', 'Servidor MCP', 'GitHub Actions'],
+    stack: ['Python', 'Pandas', 'NumPy', 'CLI', 'Servidor MCP', 'GitHub Actions', 'GitHub Pages'],
     summary:
-      'Software em Python e Pandas para pesquisar e testar estratégias no mercado Spot BRL da Binance, com validação estatística em 4 etapas e testes automatizados no GitHub Actions.',
+      'Software em Python e Pandas para pesquisar e testar estratégias no mercado Spot BRL da Binance e em ETFs da B3, com validação estatística em 4 etapas e um painel público atualizado pelo GitHub Actions.',
     problem: [
-      'O Dinero é um software de pesquisa e testes para o mercado Spot BRL da Binance (pares como BTCBRL, ETHBRL e SOLBRL, só compra e sem alavancagem).',
-      'A missão é descobrir, testar e rejeitar estratégias fracas. O projeto nunca envia ordens reais.',
+      'O Dinero é um software de pesquisa e testes para o mercado Spot BRL da Binance (pares como BTCBRL, ETHBRL e SOLBRL, só compra e sem alavancagem) e, mais recentemente, para ETFs da B3 como BOVA11, IVVB11 e GOLD11.',
+      'A missão é descobrir, testar e rejeitar estratégias fracas. O projeto nunca envia ordens reais, e o painel é educacional: não é recomendação de investimento.',
       'Nasceu para testar os meus limites, desta vez em pesquisa quantitativa e engenharia de dados.',
     ],
     decisions: [
       {
         title: 'Validação em 4 etapas (Gates)',
         detail:
-          'Uma estratégia só passa se mostrar platô estável no período de treino, resistir a permutações dos preços (OHLC), ficar positiva fora da amostra (walk-forward) contra o Buy & Hold em reais e resistir a permutações também no walk-forward.',
+          'Uma estratégia só passa se mostrar platô estável no período de treino, resistir a permutações dos preços (OHLC), superar o CDI e o Buy & Hold em reais fora da amostra (walk-forward) e resistir a permutações também no walk-forward.',
       },
       {
         title: 'Zero look-ahead, com teste',
@@ -192,19 +193,25 @@ export const projects: Project[] = [
           'No módulo brasileiro, o dinheiro fora do ativo de risco rende CDI/Selic, e os Gates medem o excesso de retorno sobre o CDI. Ficar parado no CDI não conta como estratégia.',
       },
       {
+        title: 'Painel público que se atualiza sozinho',
+        detail:
+          'O Dinero View é uma página no GitHub Pages que compara as estratégias com o CDI. Uma rotina no GitHub Actions roda os testes, busca os dados novos e publica o painel três vezes por dia.',
+      },
+      {
         title: 'CLI e servidor MCP',
         detail:
           'O laboratório roda por uma interface de linha de comando (backtest, gates e lotes) e por um servidor MCP, que o expõe a assistentes de IA.',
       },
     ],
     highlights: [
-      'Mais de 60 testes automatizados',
+      'Mais de 380 testes automatizados, rodados no GitHub Actions',
       'Teste de zero look-ahead para todas as estratégias',
       'Validação com dados congelados do BCB (Selic/CDI) e da Binance',
-      'Testes automatizados no GitHub Actions',
+      'Painel público atualizado três vezes por dia',
     ],
+    liveUrl: 'https://pietropasqual.github.io/dinero/',
     repoUrl: 'https://github.com/PietroPasqual/dinero',
-    status: 'codigo-aberto',
+    status: 'no-ar',
     identity: { cover: 'curve', color: '#10b981' },
   },
   {
@@ -215,7 +222,7 @@ export const projects: Project[] = [
     period: 'dez/2026 – atual',
     featured: false,
     role: 'Projeto próprio: API e painel web',
-    stack: ['Rust', 'Axum', 'PostgreSQL', 'React', 'TypeScript', 'Vite'],
+    stack: ['Rust', 'Axum', 'PostgreSQL', 'React', 'TypeScript', 'Vite', 'Supabase Auth', 'Docker'],
     summary:
       'API multi-tenant em Rust que monitora endpoints e entrega webhooks assinados com HMAC, com retentativas e fila de mortos, além de um painel em React.',
     problem: [
@@ -244,10 +251,11 @@ export const projects: Project[] = [
       'Webhooks assinados com HMAC-SHA256',
       'Retentativas com backoff e jitter, fila de mortos e replay',
       'Papéis Owner, Admin, Developer e Viewer',
-      'Modo demo sem backend, com dados de exemplo',
+      'Mais de 290 testes em Rust na API',
+      'API e painel no ar, com modo demo de dados de exemplo',
     ],
     liveUrl: 'https://pietropasqual.github.io/RelayPulse/',
-    repoUrl: 'https://github.com/PietroPasqual/relaypulse',
+    repoUrl: 'https://github.com/PietroPasqual/RelayPulse',
     status: 'no-ar',
     identity: { cover: 'pulse', color: '#34d399' },
   },
@@ -261,7 +269,7 @@ export const projects: Project[] = [
     role: 'Desenvolvedor do site, feito para um amigo que criou o sistema de RPG',
     stack: ['TypeScript', 'Vite', 'Supabase', 'Vitest', 'GitHub Pages', 'GitHub Actions'],
     summary:
-      'Site de campanhas, fichas de personagem e mesa virtual para o sistema de RPG de um amigo, com campanhas online no Supabase e mais de 700 testes automatizados.',
+      'Site de campanhas, fichas de personagem e mesa virtual para o sistema de RPG de um amigo, com campanhas online no Supabase e mais de 3.600 testes automatizados.',
     problem: [
       'O Existus RPG é um sistema de RPG de mesa criado por um amigo meu. Fiz o site dele: as campanhas e os personagens de cada uma ficam no centro, com um Livro de Regras e uma Mesa do Mestre para conduzir a sessão.',
       'Quem joga cria o personagem em etapas e escolhe os caminhos de poder. Quem mestra cria a campanha e passa um código para os jogadores pedirem para entrar.',
@@ -293,7 +301,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      'Mais de 700 testes automatizados com Vitest',
+      'Mais de 3.600 testes automatizados com Vitest',
       'Campanhas online com autorização do mestre e regras de acesso no banco',
       'Publicação automática no GitHub Pages, com auditoria de dependências',
       'Mesa do Mestre com mapa, névoa, tokens e dados',
