@@ -77,9 +77,9 @@ export const projects: Project[] = [
     role: 'Projeto próprio',
     stack: ['Rust', 'Tauri 2', 'Leptos', 'WebAssembly', 'Trunk', 'Playwright', 'GitHub Actions'],
     summary:
-      'App desktop para cinco jogos de luta, de Street Fighter 6 a 2XKO: guia de 171 personagens, 1.841 combos em escada de dificuldade e um Treino que mostra onde o combo quebrou.',
+      'App desktop para seis jogos de luta, de Street Fighter 6 a BlazBlue: guia de 207 personagens, 2.166 combos em escada de dificuldade e um Treino que mostra onde o combo quebrou.',
     problem: [
-      'O Hit Confirm é um app para PC de apoio a cinco jogos de luta: Street Fighter 6, Tekken 8, Guilty Gear -Strive-, Granblue Fantasy Versus: Rising e 2XKO. Traz configurações de teclado, controle e hitbox, guia dos personagens e combos para treinar, com marcação de progresso.',
+      'O Hit Confirm é um app para PC de apoio a seis jogos de luta: Street Fighter 6, Tekken 8, Guilty Gear -Strive-, Granblue Fantasy Versus: Rising, 2XKO e BlazBlue: Central Fiction. Traz configurações de teclado, controle e hitbox, guia dos personagens e combos para treinar, com marcação de progresso.',
       'O nome vem do termo dos jogos de luta para confirmar que o golpe acertou antes de completar o combo. É isso que a tela de Treino ajuda a praticar: ela lê o teclado, o controle ou a hitbox enquanto você joga e mostra em que passo o combo quebrou e por quê (direção faltando, botão errado ou demora entre golpes).',
       'Criei o Hit Confirm para me ajudar, no futuro, com os jogos de luta: treinar combos e saber onde errei.',
       'Funciona offline. É um projeto de fã, gratuito e sem vínculo com a Capcom, a Bandai Namco, a Arc System Works, a Cygames ou a Riot Games.',
@@ -107,9 +107,9 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      '1.841 combos em cinco jogos, em escada de Fácil a Difícil',
-      '171 personagens com guia',
-      'Mais de 550 testes em Rust e mais de 440 testes de interface em Playwright',
+      '2.166 combos em seis jogos, em escada de Fácil a Difícil',
+      '207 personagens com guia',
+      'Mais de 570 testes em Rust e mais de 460 testes de interface em Playwright',
       'CI com rustfmt, Clippy sem warnings, testes e build do instalador Windows (NSIS)',
     ],
     repoUrl: 'https://github.com/PietroPasqual/street',
