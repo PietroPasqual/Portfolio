@@ -9,7 +9,7 @@ export const profile: Profile = {
   location: 'Maringá, PR',
   email: 'pietroyt12356@gmail.com',
   githubUrl: 'https://github.com/PietroPasqual',
-  linkedinUrl: 'https://www.linkedin.com/in/pietro-pasqual-00a9ab301',
+  linkedinUrl: 'https://www.linkedin.com/in/pietro-pasqual',
   // Versão pública do currículo: sem foto, endereço, telefone, data de nascimento e estado civil.
   // BASE_URL mantém o link correto quando o site fica em subpasta (GitHub Pages: /Portfolio/).
   cvUrl: `${import.meta.env.BASE_URL}cv-pietro-pasqual.pdf`,
