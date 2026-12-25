@@ -22,7 +22,7 @@ export const profile: Profile = {
     },
     {
       domain: 'Backend & Dados',
-      items: ['Node.js', 'Python', 'Pandas', 'Go', 'Supabase', 'PostgreSQL'],
+      items: ['Node.js', 'Python', 'Pandas', 'Rust', 'Go', 'Supabase', 'PostgreSQL'],
     },
     {
       domain: 'Infra & Qualidade',

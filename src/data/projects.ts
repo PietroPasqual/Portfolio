@@ -312,6 +312,55 @@ export const projects: Project[] = [
     identity: { cover: 'grid', color: '#d4a853' },
   },
   {
+    slug: 'grimorio-5e',
+    title: 'Grimório 5e',
+    tagline: 'Fichas de D&D 5e passo a passo e um Livro de Regras com busca.',
+    category: 'Web app e API de catálogo (RPG de mesa)',
+    period: 'out/2026 – atual',
+    featured: false,
+    role: 'Projeto próprio',
+    stack: ['React', 'TypeScript', 'Python', 'FastAPI', 'SQLAlchemy', 'Pydantic', 'Vite', 'Vitest', 'Pytest', 'Docker', 'GitHub Pages'],
+    summary:
+      'Montador de fichas de D&D 5e (regras de 2024) com Livro de Regras, em React, e uma API em Python com o catálogo de magias, monstros e itens.',
+    problem: [
+      'O Grimório 5e monta fichas de personagem de D&D 5e, nas regras de 2024, com explicações em cada passo: classe e origem, atributos, escolhas, magias e equipamento, até a ficha pronta para usar na mesa ou imprimir em PDF.',
+      'Ao lado das fichas fica o Livro de Regras, com busca por classes, magias, equipamentos, itens mágicos e monstros.',
+      'O conteúdo vem do System Reference Document 5.2.1, o conjunto aberto das regras (CC-BY 4.0). A interface é em português, e os textos das regras seguem em inglês, como na fonte.',
+    ],
+    decisions: [
+      {
+        title: 'API de catálogo em FastAPI',
+        detail:
+          'O catálogo é servido por uma API REST somente leitura, com SQLAlchemy e Pydantic. Um importador converte os dados do SRD e valida cada registro antes de gravar no banco.',
+      },
+      {
+        title: 'Site publicado sem depender da API',
+        detail:
+          'No GitHub Pages, o site lê arquivos JSON gerados a partir do mesmo catálogo, e até a busca do livro roda no navegador.',
+      },
+      {
+        title: 'Conta opcional para sincronizar',
+        detail:
+          'As fichas ficam no navegador e podem ser exportadas. Quem cria uma conta sincroniza entre aparelhos: a edição mais recente vence, e as exclusões também são sincronizadas.',
+      },
+      {
+        title: 'Regras testadas por combinação',
+        detail:
+          'Um teste preenche todas as classes em 13 níveis e todas as combinações de espécie e antecedente, e exige que nenhuma ficha fique com pendência ou valor impossível.',
+      },
+    ],
+    highlights: [
+      'Mais de 180 testes automatizados, entre site (Vitest) e API (Pytest)',
+      'Catálogo com 339 magias, 331 monstros e 760 itens mágicos',
+      'Multiclasse e controle de pontos de vida e magias durante o jogo',
+      'Ficha pronta para imprimir em PDF',
+    ],
+    liveUrl: 'https://pietropasqual.github.io/rpg_marcos/',
+    repoUrl: 'https://github.com/PietroPasqual/rpg_marcos',
+    status: 'no-ar',
+    identity: { cover: 'tome', color: '#c8474f' },
+  },
+  {
     slug: 'dosed',
     title: 'dosed',
     tagline: 'App para marcar os remédios do dia, receber lembretes e ver tudo num calendário.',

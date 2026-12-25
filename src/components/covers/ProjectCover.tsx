@@ -343,6 +343,33 @@ function PulseCover() {
   )
 }
 
+/* Grimório 5e: o emblema do site (hexágono e losango em latão sobre vinho) na
+   capa do livro, com uma ficha de pergaminho saindo dela. */
+function TomeCover() {
+  return (
+    <>
+      <span className="tm-frame" />
+      <span className="tm-sheet">
+        <span className="tm-stats">
+          {Array.from({ length: 6 }, (_, index) => (
+            <svg key={index} viewBox="0 0 64 64" style={{ '--i': index } as Vars} aria-hidden="true">
+              <polygon points="32,8 54,22 54,42 32,56 10,42 10,22" />
+            </svg>
+          ))}
+        </span>
+        <span className="tm-lines" />
+      </span>
+      <span className="tm-lockup">
+        <svg className="tm-emblem" viewBox="6 4 52 56" aria-hidden="true">
+          <polygon className="tm-hex" pathLength={1} points="32,8 54,22 54,42 32,56 10,42 10,22" />
+          <polygon className="tm-gem" points="32,16 46,32 32,48 18,32" />
+        </svg>
+        <span className="tm-word">Grimório 5e</span>
+      </span>
+    </>
+  )
+}
+
 interface ProjectCoverProps {
   project: Project
   className?: string
@@ -367,6 +394,7 @@ export function ProjectCover({ project, className = '', shared = false }: Projec
       {cover === 'brutal' && <BrutalCover />}
       {cover === 'grid' && <GridCover />}
       {cover === 'pulse' && <PulseCover />}
+      {cover === 'tome' && <TomeCover />}
     </div>
   )
 }
